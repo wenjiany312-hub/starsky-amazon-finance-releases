@@ -27,8 +27,12 @@ if [ "$APP_ROOT" != "$INSTALL_ROOT" ]; then
   xattr -dr com.apple.quarantine "$INSTALL_ROOT" >/dev/null 2>&1 || true
   INSTALLED_APP="$INSTALL_ROOT/启动财务系统.app"
   DESKTOP_APP="$HOME/Desktop/星空亚马逊财务系统.app"
-  rm -f "$HOME/Desktop/星空亚马逊财务系统" "$HOME/Desktop/星空亚马逊财务系统.alias" "$DESKTOP_APP"
-  ln -s "$INSTALLED_APP" "$DESKTOP_APP"
+  # 桌面放置真实 .app 副本，避免 Finder 链接/别名在重复安装或退出后失效。
+  # 启动器仍会回退到固定的 ~/Applications 安装目录运行主程序。
+  mkdir -p "$HOME/Desktop"
+  rm -rf "$HOME/Desktop/星空亚马逊财务系统" "$HOME/Desktop/星空亚马逊财务系统.alias" "$DESKTOP_APP"
+  /usr/bin/ditto "$INSTALLED_APP" "$DESKTOP_APP"
+  xattr -dr com.apple.quarantine "$DESKTOP_APP" >/dev/null 2>&1 || true
   /usr/bin/open "$INSTALLED_APP"
   exit 0
 fi

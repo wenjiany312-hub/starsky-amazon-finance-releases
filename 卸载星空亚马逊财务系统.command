@@ -17,7 +17,7 @@ if [ -d "$APP_ROOT" ]; then
   TRASH_TARGET="$HOME/.Trash/星空亚马逊财务系统-旧安装-$(date +%Y%m%d-%H%M%S)"
   mv "$APP_ROOT" "$TRASH_TARGET"
 fi
-rm -f "$DESKTOP_ALIAS" "$DESKTOP_ALIAS.alias" "$DESKTOP_APP"
+rm -rf "$DESKTOP_ALIAS" "$DESKTOP_ALIAS.alias" "$DESKTOP_APP"
 
 echo "星空亚马逊财务系统已从 Applications 和桌面移除，旧安装已移入废纸篓。"
 read -r -p "按回车键关闭窗口..."
