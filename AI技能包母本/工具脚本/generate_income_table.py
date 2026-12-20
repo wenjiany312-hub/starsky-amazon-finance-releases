@@ -205,29 +205,47 @@ def _load_daily_rates_from_exchange_file():
     rate_dir = _Path(ROOT_DIR) / "国内数据" / "汇率资料" / period_key
     if not rate_dir.exists():
         return {}
-    column_by_currency = {"USD": "美元", "EUR": "欧元", "GBP": "英镑", "AUD": "澳元"}
-    column = column_by_currency.get(CURRENCY)
-    if not column:
-        return {}
+    tokens_by_currency = {
+        "USD": ("美元", "USD"),
+        "EUR": ("欧元", "EUR"),
+        "GBP": ("英镑", "GBP"),
+        "AUD": ("澳元", "澳大利亚元", "AUD"),
+        "CAD": ("加元", "加拿大元", "CAD"),
+        "JPY": ("100日元", "日元", "JPY"),
+    }
+    tokens = tokens_by_currency.get(CURRENCY, (CURRENCY,))
     try:
         import pandas as pd
     except Exception:
         return {}
     for path in sorted(list(rate_dir.glob("*.xls")) + list(rate_dir.glob("*.xlsx"))):
+        if path.name.startswith("~$"):
+            continue
         try:
             excel = pd.ExcelFile(path)
-            if "Sheet0" not in excel.sheet_names:
+            if not excel.sheet_names:
                 continue
-            df = pd.read_excel(path, sheet_name="Sheet0")
-            if column not in df.columns:
+            target_sheet = "Sheet0" if "Sheet0" in excel.sheet_names else excel.sheet_names[0]
+            df = pd.read_excel(path, sheet_name=target_sheet)
+            matched_col = next(
+                (col for col in df.columns if any(tok in str(col).strip() for tok in tokens)),
+                None,
+            )
+            if matched_col is None:
                 continue
-            date_col = df.columns[0]
+            date_col = next((c for c in df.columns if "日期" in str(c) or "date" in str(c).lower()), df.columns[0])
             df[date_col] = pd.to_datetime(df[date_col], errors="coerce")
-            df = df.dropna(subset=[date_col, column])
-            return {
-                row[date_col].strftime("%Y-%m-%d"): float(row[column]) / 100
-                for _, row in df.iterrows()
-            }
+            df = df.dropna(subset=[date_col, matched_col])
+            rates_out = {}
+            for _, row in df.iterrows():
+                val = float(row[matched_col])
+                if CURRENCY != "JPY" and val > 20:
+                    val = val / 100.0
+                elif CURRENCY == "JPY" and val > 1:
+                    val = val / 100.0
+                rates_out[row[date_col].strftime("%Y-%m-%d")] = val
+            if rates_out:
+                return rates_out
         except Exception:
             continue
     return {}

@@ -286,7 +286,7 @@ def fetch_cfets_online(root: Path, period_key: str, *, timeout: int = 20) -> dic
     rate_dir = root / "国内数据" / "汇率资料" / period_key
     rate_dir.mkdir(parents=True, exist_ok=True)
     out_path = rate_dir / f"CFETS官方在线拉取_{period_key}人民币汇率中间价.xlsx"
-    pd.DataFrame(df_rows).to_excel(out_path, index=False)
+    pd.DataFrame(df_rows).to_excel(out_path, index=False, sheet_name="Sheet0")
 
     summary = collect_quarter_rates(root, period_key)
     summary["fetched_online"] = True
