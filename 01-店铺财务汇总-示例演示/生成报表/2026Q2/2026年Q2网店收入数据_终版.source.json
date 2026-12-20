@@ -1,0 +1,210 @@
+{
+  "period_label": "2026年Q2",
+  "generated_at": "2026-12-20 16:11",
+  "template_path": "测试数据\\参考文档\\网店收入数据Q1.xlsx",
+  "headers": [
+    "序号",
+    "平台",
+    "店铺",
+    "绑定的执照名称",
+    "4月（人民币）",
+    "5月（人民币）",
+    "6月（人民币）",
+    "4-6月汇总收入",
+    "4-6月汇总进货成本（汇总不出来可暂不填写）",
+    "平台广告费发票4-6月累计（人民币)（没有可不填写）",
+    "后台平台费用支出[佣金物流费杂费等](人民币)（没有可不填写）",
+    "4-6月人工汇总（需要提供工资表申报）",
+    "万里汇手续费提现(元)",
+    "亚马逊信用卡扣费(非广告)(元)",
+    "利润"
+  ],
+  "show_vat": false,
+  "notes": {
+    "line1": "跨境结算汇算（月均人民币汇率中间价）：美元 4月7.0000、5月6.9000、6月6.8000",
+    "line2": "汇率来源：国内数据/汇率资料/本季度人民币汇率中间价文件（CFETS/央行中间价口径）"
+  },
+  "rows": [
+    {
+      "seq": 1,
+      "site_code": "US",
+      "platform": "亚马逊(美国站)",
+      "store": "DemoStore",
+      "company": "示例贸易有限公司",
+      "jan": 56000.0,
+      "feb": 65550.0,
+      "mar": 47600.0,
+      "income": 169150.0,
+      "purchase_cost": 4700.0,
+      "ad_fee": 26230.0,
+      "platform_fee": 32726.0,
+      "labor": 25650.0,
+      "worldfirst_fee": 103.6,
+      "creditcard_fee": 0.0,
+      "vat": null,
+      "profit": 79740.4,
+      "source": "生成报表\\2026Q2\\2026年Q2美国站财务汇总表.source.json"
+    }
+  ],
+  "total": {
+    "label": "合计",
+    "jan": 56000.0,
+    "feb": 65550.0,
+    "mar": 47600.0,
+    "income": 169150.0,
+    "purchase_cost": 4700.0,
+    "ad_fee": 26230.0,
+    "platform_fee": 32726.0,
+    "labor": 25650.0,
+    "worldfirst_fee": 103.6,
+    "creditcard_fee": 0.0,
+    "vat": 0.0,
+    "profit": 79740.4
+  },
+  "cost_summary_groups": [
+    [
+      "采购/物流",
+      4700.0
+    ],
+    [
+      "广告",
+      26230.0
+    ],
+    [
+      "平台费",
+      32726.0
+    ],
+    [
+      "人工",
+      25650.0
+    ],
+    [
+      "万里汇手续费提现(元)",
+      103.6
+    ],
+    [
+      "亚马逊信用卡扣费(非广告)(元)",
+      0.0
+    ]
+  ],
+  "xlsx_rows": [
+    [
+      "1",
+      "亚马逊(美国站)",
+      "DemoStore",
+      "示例贸易有限公司",
+      "56000.0",
+      "65550.0",
+      "47600.0",
+      "169150.0",
+      "4700.0",
+      "26230.0",
+      "32726.0",
+      "25650.0",
+      "103.6",
+      "0.0",
+      "79740.4"
+    ]
+  ],
+  "xlsx_total_row": [
+    "合计",
+    "",
+    "",
+    "",
+    "56000.0",
+    "65550.0",
+    "47600.0",
+    "169150.0",
+    "4700.0",
+    "26230.0",
+    "32726.0",
+    "25650.0",
+    "103.6",
+    "0.0",
+    "79740.4"
+  ],
+  "domestic_totals": {
+    "进货成本": 7000.0,
+    "工资": 8000.0,
+    "物流成本": 1500.0,
+    "人工及运营费用": 600.0
+  },
+  "purchase_invoice_totals": {
+    "进货成本": 3500.0,
+    "物流成本": 1200.0
+  },
+  "purchase_invoice_rows": [
+    {
+      "invoice_date": "2026-04-15",
+      "category": "进货成本",
+      "amount": 3500.0,
+      "seller": "塑料示例制品厂",
+      "description": "config人工登记",
+      "source_file": "config.yaml manual_costs",
+      "invoice_no": "DEMO-INV-001"
+    },
+    {
+      "invoice_date": "2026-06-10",
+      "category": "物流成本",
+      "amount": 1200.0,
+      "seller": "示例物流公司",
+      "description": "config人工登记",
+      "source_file": "config.yaml manual_costs",
+      "invoice_no": "DEMO-INV-002"
+    }
+  ],
+  "reimbursement_reconciliation": null,
+  "computed_costs": {
+    "purchase_cost_from_invoice": 4700.0,
+    "purchase_payment_from_bank_check": 8500.0,
+    "purchase_cost_from_bank": 8500.0,
+    "labor_from_bank": 8000.0,
+    "labor_accrued": 25650.0,
+    "labor_unpaid": 17650.0,
+    "payroll_accrual": {
+      "months": [
+        "2026-04",
+        "2026-05",
+        "2026-06"
+      ],
+      "details": [
+        {
+          "name": "员工甲",
+          "monthly_salary": 8000.0,
+          "monthly_social_security": 500.0,
+          "monthly_individual_income_tax": 50.0,
+          "monthly_total": 8550.0,
+          "months": 3,
+          "accrued": 25650.0
+        }
+      ],
+      "accrued_total": 25650.0,
+      "actual_paid": 8000.0,
+      "unpaid": 17650.0
+    },
+    "purchase_cost_used": 4700.0,
+    "labor_used": 25650.0,
+    "worldfirst_fee": 103.6,
+    "creditcard_fee": 0.0,
+    "vat_total": 0.0
+  },
+  "source_notes": [
+    "站点收入、广告费、平台费用：生成报表/2026Q2/2026年Q2各站点财务汇总表.html",
+    "Excel 版式模板：测试数据中的历史网店收入模板（仅沿用版式，不沿用历史经营数字和旧税务口径）",
+    "采购/物流成本：按本季度开票日期的发票价税合计确认，进货+物流 4,700.00（2 张/行发票）",
+    "银行付款核对：本期银行流水中进货+物流付款 8,500.00（1 个银行文件，5 笔支出）；仅用于付款核对，不决定季度成本归属",
+    "人工汇总：按应发/应承担口径确认 25,650.00；银行实付工资+社保+个税 8,000.00，未付/应付款 17,650.00",
+    "信用卡 Amazon 扣款：生成报表/信用卡亚马逊专项扣款明细.xlsx；AMZProductAd 广告发票付款已排除，避免和广告费重复扣除",
+    "万里汇手续费：国内数据/万里汇/*.xlsx 的服务费折人民币",
+    "采购/物流发票明细：config 人工登记发票 2 张",
+    "采购/物流发票明细：进货成本 发票价税合计 3,500.00",
+    "采购/物流发票明细：物流成本 发票价税合计 1,200.00",
+    "人工明细：员工甲 月应计 8,550.00 × 3 个月 = 25,650.00",
+    "工资按应发/应承担口径确认（应计），银行实付只用于核对未付部分。",
+    "本期交付口径不含 VAT 列（config deliverable/vat_enabled 控制）。"
+  ],
+  "outputs": {
+    "xlsx": "2026年Q2网店收入数据_终版.xlsx",
+    "html": "2026年Q2网店收入数据_终版.html"
+  }
+}

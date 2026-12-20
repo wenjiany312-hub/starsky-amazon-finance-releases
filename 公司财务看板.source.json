@@ -1,0 +1,109 @@
+{
+  "year": 2026,
+  "generated_at": "2026-12-20 16:11",
+  "companies": [
+    {
+      "dir": "01-店铺财务汇总-示例演示",
+      "company": "示例贸易有限公司",
+      "store": "DemoStore",
+      "store_stage": "示例演示（虚构数据）",
+      "sites": [
+        "美国站"
+      ],
+      "current_period": "2026年Q2",
+      "quarters": [
+        {
+          "period": "2026Q1",
+          "status": "未开始"
+        },
+        {
+          "period": "2026Q2",
+          "status": "已结算",
+          "period_label": "2026年Q2",
+          "generated_at": "2026-12-20 16:11",
+          "source_file": "01-店铺财务汇总-示例演示\\生成报表\\2026Q2\\2026年Q2网店收入数据_终版.source.json",
+          "show_vat": false,
+          "cost_summary_groups": [
+            [
+              "采购/物流",
+              4700.0
+            ],
+            [
+              "广告",
+              26230.0
+            ],
+            [
+              "平台费",
+              32726.0
+            ],
+            [
+              "人工",
+              25650.0
+            ],
+            [
+              "万里汇手续费提现(元)",
+              103.6
+            ],
+            [
+              "亚马逊信用卡扣费(非广告)(元)",
+              0.0
+            ]
+          ],
+          "total": {
+            "income": 169150.0,
+            "purchase_cost": 4700.0,
+            "ad_fee": 26230.0,
+            "platform_fee": 32726.0,
+            "labor": 25650.0,
+            "reimbursement_fee": 0.0,
+            "amazon_support_fee": 0.0,
+            "worldfirst_fee": 103.6,
+            "creditcard_fee": 0.0,
+            "vat": 0.0,
+            "profit": 79740.4,
+            "profit_margin": 0.4714
+          },
+          "site_rows": [
+            {
+              "site": "亚马逊(美国站)",
+              "site_code": "US",
+              "income": 169150.0,
+              "ad_fee": 26230.0,
+              "platform_fee": 32726.0,
+              "profit": 79740.4,
+              "vat": 0.0
+            }
+          ],
+          "domestic_totals": {
+            "进货成本": 7000.0,
+            "工资": 8000.0,
+            "物流成本": 1500.0,
+            "人工及运营费用": 600.0
+          },
+          "is_current": true,
+          "company": "示例贸易有限公司",
+          "store": "DemoStore",
+          "store_stage": "示例演示（虚构数据）"
+        },
+        {
+          "period": "2026Q3",
+          "status": "未开始"
+        },
+        {
+          "period": "2026Q4",
+          "status": "未开始"
+        }
+      ],
+      "annual": {
+        "income": 169150.0,
+        "profit": 79740.4,
+        "profit_margin": 0.4714
+      }
+    }
+  ],
+  "combined": {
+    "income": 169150.0,
+    "profit": 79740.4,
+    "profit_margin": 0.4714
+  }
+}

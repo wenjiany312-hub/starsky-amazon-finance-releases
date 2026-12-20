@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026年度经营总览</title><style>
+    :root{--bg:#f5f6fa;--panel:#fff;--ink:#172033;--muted:#667085;--line:#dce3ed;--accent:#2563eb;--good:#166534;--bad:#dc2626;--warn:#b45309}
+    *{box-sizing:border-box}body{font-family:"Microsoft YaHei","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:28px}
+    .wrap{max-width:1240px;margin:0 auto}.hero,.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:16px}
+    .hero h1{font-size:26px;margin:0 0 8px}.muted{color:var(--muted);line-height:1.6}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}select{min-width:150px;border:1px solid var(--line);border-radius:6px;background:#fff;padding:8px 10px;font-size:14px}
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric{border:1px solid var(--line);border-radius:8px;background:#fbfdff;padding:14px;min-height:86px}
+    .metric span{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}.metric b{font-size:21px}.pos{color:var(--good)}.neg{color:var(--bad)}
+    h2{font-size:18px;margin:0 0 12px}.status{display:inline-flex;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700}.ok{background:#dcfce7;color:#166534}.miss{background:#fee2e2;color:#991b1b}.review{background:#fef3c7;color:#92400e}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+    th{background:#f8fafc;color:#475569}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.bar{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden}.bar>i{display:block;height:100%;background:#2563eb}
+    .hint{border-left:3px solid #f59e0b;padding-left:10px;color:var(--muted);line-height:1.65}.empty{color:var(--muted);padding:16px}.links a{display:inline-block;margin-right:8px;color:var(--accent);text-decoration:none}
+    @media(max-width:860px){body{padding:16px}.metrics,.grid2{grid-template-columns:1fr}.hero h1{font-size:22px}}
+    </style></head>
+<body><div class="wrap">
+  <section class="hero">
+    <h1>2026年度经营总览</h1>
+    <p class="muted">生成时间：2026-12-20 16:11 · 已加载 1/4 个季度 · 待补：Q1、Q3、Q4</p>
+  </section>
+  <section class="panel">
+    <div class="toolbar">
+      <div><label for="quarterFilter">期间</label><select id="quarterFilter"><option value="ALL">全年</option><option value="Q1">Q1</option><option value="Q2">Q2</option><option value="Q3">Q3</option><option value="Q4">Q4</option></select></div>
+      <div><label for="siteFilter">站点</label><select id="siteFilter"><option value="ALL">全部站点</option><option value="US">亚马逊(美国站)</option></select></div>
+    </div>
+  </section>
+  <section class="metrics">
+    <div class="metric"><span>综合收入</span><b id="mIncome">¥169,150.00</b></div>
+    <div class="metric"><span>综合成本费用</span><b id="mCost">¥89,409.60</b></div>
+    <div class="metric"><span>净利润</span><b id="mProfit" class="pos">¥79,740.40</b></div>
+    <div class="metric"><span>净利率</span><b id="mMargin">47.1%</b></div>
+  </section>
+  <section class="panel">
+    <h2>年度口径说明</h2>
+    <p class="hint">年度页只汇总每个季度已经生成并校验过的“网店收入数据_终版含VAT.source.json”和“亚马逊推送数据核对.source.json”。Q2/Q3/Q4 数据放进对应季度文件夹并生成季度报表后，再运行本脚本即可纳入年度总览。</p>
+  </section>
+  <section class="grid2">
+    <div class="panel">
+      <h2>季度状态</h2>
+      <div class="table-wrap"><table><thead><tr><th>季度</th><th>期间</th><th>状态</th><th>收入</th><th>利润</th><th>净利率</th></tr></thead><tbody><tr>
+          <td>Q1</td>
+          <td>2026年Q1</td>
+          <td><span class="status miss">待补数据</span></td>
+          <td class="num">¥0.00</td>
+          <td class="num pos">¥0.00</td>
+          <td class="num">-</td>
+        </tr><tr>
+          <td>Q2</td>
+          <td>2026年Q2</td>
+          <td><span class="status ok">已加载</span></td>
+          <td class="num">¥169,150.00</td>
+          <td class="num pos">¥79,740.40</td>
+          <td class="num">47.1%</td>
+        </tr><tr>
+          <td>Q3</td>
+          <td>2026年Q3</td>
+          <td><span class="status miss">待补数据</span></td>
+          <td class="num">¥0.00</td>
+          <td class="num pos">¥0.00</td>
+          <td class="num">-</td>
+        </tr><tr>
+          <td>Q4</td>
+          <td>2026年Q4</td>
+          <td><span class="status miss">待补数据</span></td>
+          <td class="num">¥0.00</td>
+          <td class="num pos">¥0.00</td>
+          <td class="num">-</td>
+        </tr></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h2>亚马逊推送差异累计</h2>
+      <p class="muted">需复核项：0；官方净收入差异：¥0.00；官方费用差异：¥0.00；利润口径影响：¥0.00</p>
+      <p class="hint">该项用于年度留档复核，不直接替代账务收入和费用口径。</p>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>站点年度汇总</h2>
+    <div class="table-wrap"><table><thead><tr><th>站点代码</th><th>站点</th><th>覆盖季度</th><th>收入</th><th>成本费用</th><th>利润</th><th>净利率</th></tr></thead><tbody><tr>
+          <td>US</td>
+          <td>亚马逊(美国站)</td>
+          <td>Q2</td>
+          <td class="num">¥169,150.00</td>
+          <td class="num">¥89,409.60</td>
+          <td class="num pos">¥79,740.40</td>
+          <td class="num">47.1%</td>
+        </tr></tbody></table></div>
+  </section>
+  <section class="panel">
+    <h2>筛选明细</h2>
+    <div class="table-wrap"><table><thead><tr><th>季度</th><th>站点</th><th>收入</th><th>广告费</th><th>平台费</th><th>VAT</th><th>利润</th><th>净利率</th></tr></thead><tbody id="detailBody"></tbody></table></div>
+  </section>
+</div><script>
+    const annualTotal = {"income": 169150.0, "purchase_cost": 4700.0, "ad_fee": 26230.0, "platform_fee": 32726.0, "labor": 25650.0, "reimbursement_fee": 0.0, "amazon_support_fee": 0.0, "worldfirst_fee": 103.6, "creditcard_fee": 0.0, "vat": 0.0, "profit": 79740.4, "cost_total": 89409.6, "profit_margin": 0.4714, "profit_status": "盈利"};
+    const quarterRows = [{"quarter": "Q1", "period_label": "2026年Q1", "status": "MISSING", "income": 0.0, "purchase_cost": 0.0, "ad_fee": 0.0, "platform_fee": 0.0, "labor": 0.0, "reimbursement_fee": 0.0, "amazon_support_fee": 0.0, "worldfirst_fee": 0.0, "creditcard_fee": 0.0, "vat": 0.0, "profit": 0.0}, {"quarter": "Q2", "period_label": "2026年Q2", "status": "READY", "income": 169150.0, "purchase_cost": 4700.0, "ad_fee": 26230.0, "platform_fee": 32726.0, "labor": 25650.0, "reimbursement_fee": 0.0, "amazon_support_fee": 0.0, "worldfirst_fee": 103.6, "creditcard_fee": 0.0, "vat": 0.0, "profit": 79740.4, "cost_total": 89409.6, "profit_margin": 0.4714, "profit_status": "盈利"}, {"quarter": "Q3", "period_label": "2026年Q3", "status": "MISSING", "income": 0.0, "purchase_cost": 0.0, "ad_fee": 0.0, "platform_fee": 0.0, "labor": 0.0, "reimbursement_fee": 0.0, "amazon_support_fee": 0.0, "worldfirst_fee": 0.0, "creditcard_fee": 0.0, "vat": 0.0, "profit": 0.0}, {"quarter": "Q4", "period_label": "2026年Q4", "status": "MISSING", "income": 0.0, "purchase_cost": 0.0, "ad_fee": 0.0, "platform_fee": 0.0, "labor": 0.0, "reimbursement_fee": 0.0, "amazon_support_fee": 0.0, "worldfirst_fee": 0.0, "creditcard_fee": 0.0, "vat": 0.0, "profit": 0.0}];
+    const siteRows = [{"site_code": "US", "platform": "亚马逊(美国站)", "store": "DemoStore", "quarters": ["Q2"], "income": 169150.0, "purchase_cost": 4700.0, "ad_fee": 26230.0, "platform_fee": 32726.0, "labor": 25650.0, "reimbursement_fee": 0.0, "amazon_support_fee": 0.0, "worldfirst_fee": 103.6, "creditcard_fee": 0.0, "vat": 0.0, "profit": 79740.4, "cost_total": 89409.6, "profit_margin": 0.4714, "profit_status": "盈利"}];
+    const detailRows = [{"quarter": "Q2", "period_label": "2026年Q2", "site_code": "US", "platform": "亚马逊(美国站)", "store": "DemoStore", "company": "示例贸易有限公司", "income": 169150.0, "purchase_cost": 4700.0, "ad_fee": 26230.0, "platform_fee": 32726.0, "labor": 25650.0, "reimbursement_fee": 0.0, "amazon_support_fee": 0.0, "worldfirst_fee": 103.6, "creditcard_fee": 0.0, "vat": 0.0, "profit": 79740.4, "cost_total": 89409.6, "profit_margin": 0.4714, "profit_status": "盈利"}];
+    const money = v => {
+      const n = Number(v || 0);
+      const sign = n < 0 ? '-' : '';
+      return sign + '¥' + Math.abs(n).toLocaleString('zh-CN', {minimumFractionDigits:2, maximumFractionDigits:2});
+    };
+    const pct = v => v === null || v === undefined ? '-' : (Number(v) * 100).toFixed(1) + '%';
+    function sumRows(rows) {
+      const total = {income:0,purchase_cost:0,ad_fee:0,platform_fee:0,labor:0,worldfirst_fee:0,creditcard_fee:0,vat:0,profit:0};
+      for (const row of rows) for (const key of Object.keys(total)) total[key] += Number(row[key] || 0);
+      total.cost_total = total.income - total.profit;
+      total.profit_margin = total.income ? total.profit / total.income : null;
+      return total;
+    }
+    function rowHtml(row) {
+      const cls = Number(row.profit || 0) < 0 ? 'neg' : 'pos';
+      return `<tr><td>${row.quarter || ''}</td><td>${row.platform || row.site_code || ''}</td><td class="num">${money(row.income)}</td><td class="num">${money(row.ad_fee)}</td><td class="num">${money(row.platform_fee)}</td><td class="num">${money(row.vat)}</td><td class="num ${cls}">${money(row.profit)}</td><td class="num">${pct(row.profit_margin)}</td></tr>`;
+    }
+    function update() {
+      const quarter = document.getElementById('quarterFilter').value;
+      const site = document.getElementById('siteFilter').value;
+      let rows = detailRows.slice();
+      if (quarter !== 'ALL') rows = rows.filter(row => row.quarter === quarter);
+      if (site !== 'ALL') rows = rows.filter(row => row.site_code === site);
+      const total = quarter === 'ALL' && site === 'ALL' ? annualTotal : sumRows(rows);
+      document.getElementById('mIncome').textContent = money(total.income);
+      document.getElementById('mCost').textContent = money(total.cost_total);
+      document.getElementById('mProfit').textContent = money(total.profit);
+      document.getElementById('mProfit').className = Number(total.profit || 0) < 0 ? 'neg' : 'pos';
+      document.getElementById('mMargin').textContent = pct(total.profit_margin);
+      document.getElementById('detailBody').innerHTML = rows.length ? rows.map(rowHtml).join('') : '<tr><td colspan="8" class="empty">当前筛选条件下暂无数据</td></tr>';
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('quarterFilter').addEventListener('change', update);
+      document.getElementById('siteFilter').addEventListener('change', update);
+      update();
+    });
+    </script></body></html>

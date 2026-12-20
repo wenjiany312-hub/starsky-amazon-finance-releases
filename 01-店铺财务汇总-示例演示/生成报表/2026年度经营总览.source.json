@@ -1,0 +1,237 @@
+{
+  "year": 2026,
+  "generated_at": "2026-12-20 16:11",
+  "quarters": [
+    {
+      "code": "Q1",
+      "period": "2026Q1",
+      "period_label": "2026年Q1",
+      "status": "MISSING",
+      "source_kind": "",
+      "report_dir": "",
+      "income_source": "",
+      "total": {
+        "income": 0.0,
+        "purchase_cost": 0.0,
+        "ad_fee": 0.0,
+        "platform_fee": 0.0,
+        "labor": 0.0,
+        "reimbursement_fee": 0.0,
+        "amazon_support_fee": 0.0,
+        "worldfirst_fee": 0.0,
+        "creditcard_fee": 0.0,
+        "vat": 0.0,
+        "profit": 0.0
+      },
+      "site_rows": [],
+      "links": {},
+      "push": {
+        "status": "MISSING",
+        "review_count": 0,
+        "income_diff": 0.0,
+        "fee_diff": 0.0,
+        "profit_impact": 0.0
+      }
+    },
+    {
+      "code": "Q2",
+      "period": "2026Q2",
+      "period_label": "2026年Q2",
+      "status": "READY",
+      "source_kind": "当前目录",
+      "report_dir": "E:\\项目开发\\亚马逊1人公司财务系统\\发布\\amazon-finance-toolkit-v2.0.0\\01-店铺财务汇总-示例演示\\生成报表\\2026Q2",
+      "income_source": "2026年Q2网店收入数据_终版.source.json",
+      "total": {
+        "income": 169150.0,
+        "purchase_cost": 4700.0,
+        "ad_fee": 26230.0,
+        "platform_fee": 32726.0,
+        "labor": 25650.0,
+        "reimbursement_fee": 0.0,
+        "amazon_support_fee": 0.0,
+        "worldfirst_fee": 103.6,
+        "creditcard_fee": 0.0,
+        "vat": 0.0,
+        "profit": 79740.4,
+        "cost_total": 89409.6,
+        "profit_margin": 0.4714,
+        "profit_status": "盈利"
+      },
+      "site_rows": [
+        {
+          "quarter": "Q2",
+          "period_label": "2026年Q2",
+          "site_code": "US",
+          "platform": "亚马逊(美国站)",
+          "store": "DemoStore",
+          "company": "示例贸易有限公司",
+          "income": 169150.0,
+          "purchase_cost": 4700.0,
+          "ad_fee": 26230.0,
+          "platform_fee": 32726.0,
+          "labor": 25650.0,
+          "reimbursement_fee": 0.0,
+          "amazon_support_fee": 0.0,
+          "worldfirst_fee": 103.6,
+          "creditcard_fee": 0.0,
+          "vat": 0.0,
+          "profit": 79740.4,
+          "cost_total": 89409.6,
+          "profit_margin": 0.4714,
+          "profit_status": "盈利"
+        }
+      ],
+      "links": {
+        "accountant_html": "2026年Q2网店收入数据_终版.html"
+      },
+      "push": {
+        "status": "MISSING",
+        "review_count": 0,
+        "income_diff": 0.0,
+        "fee_diff": 0.0,
+        "profit_impact": 0.0
+      }
+    },
+    {
+      "code": "Q3",
+      "period": "2026Q3",
+      "period_label": "2026年Q3",
+      "status": "MISSING",
+      "source_kind": "",
+      "report_dir": "",
+      "income_source": "",
+      "total": {
+        "income": 0.0,
+        "purchase_cost": 0.0,
+        "ad_fee": 0.0,
+        "platform_fee": 0.0,
+        "labor": 0.0,
+        "reimbursement_fee": 0.0,
+        "amazon_support_fee": 0.0,
+        "worldfirst_fee": 0.0,
+        "creditcard_fee": 0.0,
+        "vat": 0.0,
+        "profit": 0.0
+      },
+      "site_rows": [],
+      "links": {},
+      "push": {
+        "status": "MISSING",
+        "review_count": 0,
+        "income_diff": 0.0,
+        "fee_diff": 0.0,
+        "profit_impact": 0.0
+      }
+    },
+    {
+      "code": "Q4",
+      "period": "2026Q4",
+      "period_label": "2026年Q4",
+      "status": "MISSING",
+      "source_kind": "",
+      "report_dir": "",
+      "income_source": "",
+      "total": {
+        "income": 0.0,
+        "purchase_cost": 0.0,
+        "ad_fee": 0.0,
+        "platform_fee": 0.0,
+        "labor": 0.0,
+        "reimbursement_fee": 0.0,
+        "amazon_support_fee": 0.0,
+        "worldfirst_fee": 0.0,
+        "creditcard_fee": 0.0,
+        "vat": 0.0,
+        "profit": 0.0
+      },
+      "site_rows": [],
+      "links": {},
+      "push": {
+        "status": "MISSING",
+        "review_count": 0,
+        "income_diff": 0.0,
+        "fee_diff": 0.0,
+        "profit_impact": 0.0
+      }
+    }
+  ],
+  "annual_total": {
+    "income": 169150.0,
+    "purchase_cost": 4700.0,
+    "ad_fee": 26230.0,
+    "platform_fee": 32726.0,
+    "labor": 25650.0,
+    "reimbursement_fee": 0.0,
+    "amazon_support_fee": 0.0,
+    "worldfirst_fee": 103.6,
+    "creditcard_fee": 0.0,
+    "vat": 0.0,
+    "profit": 79740.4,
+    "cost_total": 89409.6,
+    "profit_margin": 0.4714,
+    "profit_status": "盈利"
+  },
+  "site_totals": {
+    "US": {
+      "site_code": "US",
+      "platform": "亚马逊(美国站)",
+      "store": "DemoStore",
+      "quarters": [
+        "Q2"
+      ],
+      "income": 169150.0,
+      "purchase_cost": 4700.0,
+      "ad_fee": 26230.0,
+      "platform_fee": 32726.0,
+      "labor": 25650.0,
+      "reimbursement_fee": 0.0,
+      "amazon_support_fee": 0.0,
+      "worldfirst_fee": 103.6,
+      "creditcard_fee": 0.0,
+      "vat": 0.0,
+      "profit": 79740.4,
+      "cost_total": 89409.6,
+      "profit_margin": 0.4714,
+      "profit_status": "盈利"
+    }
+  },
+  "detail_rows": [
+    {
+      "quarter": "Q2",
+      "period_label": "2026年Q2",
+      "site_code": "US",
+      "platform": "亚马逊(美国站)",
+      "store": "DemoStore",
+      "company": "示例贸易有限公司",
+      "income": 169150.0,
+      "purchase_cost": 4700.0,
+      "ad_fee": 26230.0,
+      "platform_fee": 32726.0,
+      "labor": 25650.0,
+      "reimbursement_fee": 0.0,
+      "amazon_support_fee": 0.0,
+      "worldfirst_fee": 103.6,
+      "creditcard_fee": 0.0,
+      "vat": 0.0,
+      "profit": 79740.4,
+      "cost_total": 89409.6,
+      "profit_margin": 0.4714,
+      "profit_status": "盈利"
+    }
+  ],
+  "push_summary": {
+    "review_count": 0,
+    "income_diff": 0.0,
+    "fee_diff": 0.0,
+    "profit_impact": 0.0
+  },
+  "missing_quarters": [
+    "Q1",
+    "Q3",
+    "Q4"
+  ],
+  "outputs": {
+    "html": "2026年度经营总览.html",
+    "json": "2026年度经营总览.source.json"
+  }
+}

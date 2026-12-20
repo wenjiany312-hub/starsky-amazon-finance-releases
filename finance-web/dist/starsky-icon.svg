@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="skyBg" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1528" />
+      <stop offset="100%" stop-color="#102341" />
+    </linearGradient>
+    <linearGradient id="skyRing" x1="8" y1="8" x2="92" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD3FC" />
+      <stop offset="100%" stop-color="#0EA5E9" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="92" height="92" rx="22" fill="url(#skyBg)" stroke="url(#skyRing)" stroke-width="5.5" />
+  <polygon
+    points="50,14 60,40 86,50 60,60 50,86 40,60 14,50 40,40"
+    fill="#FFFFFF"
+    stroke="#38BDF8"
+    stroke-width="3.2"
+    stroke-linejoin="round"
+  />
+  <circle cx="50" cy="50" r="6.2" fill="#0EA5E9" />
+</svg>

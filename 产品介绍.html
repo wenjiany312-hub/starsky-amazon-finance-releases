@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>亚马逊一人公司财务系统 · 产品介绍与试用指南</title>
+<style>
+  :root{
+    --ink:#1e1b4b; --ink2:#312e81; --muted:#6b7280;
+    --indigo:#6366F1; --deep:#4338CA; --gold:#F59E0B; --gold-dark:#D97706;
+    --bg:#f5f6fa; --card:#ffffff; --line:#e5e7eb;
+    --ok:#059669; --warn:#b45309; --opt:#6b7280;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.75; font-size:15.5px;}
+  nav{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:10px 18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+  nav .brand{display:flex; align-items:center; gap:9px; font-weight:700; color:var(--ink2); margin-right:8px;}
+  nav a.nl{color:var(--muted); text-decoration:none; font-size:13.5px; padding:3px 9px; border-radius:999px;}
+  nav a.nl:hover{color:var(--deep); background:#eef0ff;}
+  .wrap{max-width:1020px; margin:0 auto; padding:0 20px;}
+  header.hero{background:linear-gradient(160deg,#6366F1 0%,#4338CA 62%,#372FA8 100%); color:#fff; padding:54px 20px 46px;}
+  header.hero .wrap{display:flex; gap:30px; align-items:center; flex-wrap:wrap;}
+  .hero h1{font-size:30px; line-height:1.35; margin-bottom:10px;}
+  .hero p.sub{font-size:16px; opacity:.93; max-width:640px;}
+  .badges{margin-top:16px; display:flex; gap:8px; flex-wrap:wrap;}
+  .badge{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35); padding:3px 12px; border-radius:999px; font-size:12.5px;}
+  .cta{margin-top:22px; display:flex; gap:12px; flex-wrap:wrap;}
+  .cta a{padding:9px 22px; border-radius:10px; text-decoration:none; font-weight:600; font-size:14.5px;}
+  .cta a.primary{background:var(--gold); color:#3c2a03;}
+  .cta a.ghost{border:1.5px solid rgba(255,255,255,.7); color:#fff;}
+  .cta a:hover{filter:brightness(1.06);}
+  .hero-logo{flex:0 0 auto; filter:drop-shadow(0 8px 18px rgba(0,0,0,.28));}
+  .sec{padding:46px 0 8px;}
+  .sec h2{font-size:23px; color:var(--ink2); margin-bottom:6px;}
+  .sec h2::before{content:""; display:inline-block; width:7px; height:20px; background:linear-gradient(180deg,var(--indigo),var(--deep)); border-radius:4px; margin-right:10px; vertical-align:-3px;}
+  .sec p.lead{color:var(--muted); margin-bottom:20px; max-width:760px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; box-shadow:0 1px 3px rgba(30,27,75,.05);}
+  .grid{display:grid; gap:14px;}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr));}
+  .feat .ic{width:38px; height:38px; border-radius:10px; background:linear-gradient(160deg,#eef0ff,#e0e4ff); color:var(--deep); display:flex; align-items:center; justify-content:center; font-size:19px; margin-bottom:10px;}
+  .feat h3{font-size:16px; margin-bottom:6px;}
+  .feat p{font-size:13.8px; color:var(--muted); line-height:1.7;}
+  table{width:100%; border-collapse:collapse; font-size:14px; background:#fff;}
+  th{background:#f1f2fb; color:var(--ink2); text-align:left; padding:9px 12px; border:1px solid var(--line); font-size:13.5px; white-space:nowrap;}
+  td{padding:9px 12px; border:1px solid var(--line); vertical-align:top;}
+  tr:nth-child(even) td{background:#fafbff;}
+  .tag{display:inline-block; padding:1px 9px; border-radius:999px; font-size:12px; font-weight:600; white-space:nowrap;}
+  .tag.must{background:#fef3c7; color:#92400e;}
+  .tag.rec{background:#dbeafe; color:#1d4ed8;}
+  .tag.opt{background:#f3f4f6; color:var(--opt);}
+  code{font-family:Consolas,"Courier New",monospace; font-size:13px; background:#eef0ff; color:#3730a3; padding:1.5px 6px; border-radius:6px;}
+  .flow{display:flex; align-items:stretch; gap:0; flex-wrap:wrap; margin-top:8px;}
+  .flow .node{flex:1 1 240px; background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:16px 18px; text-align:center;}
+  .flow .node b{display:block; font-size:15.5px; margin-bottom:6px; color:var(--ink2);}
+  .flow .node small{color:var(--muted); font-size:13px; line-height:1.65; display:block;}
+  .flow .arrow{flex:0 0 44px; display:flex; align-items:center; justify-content:center; color:var(--indigo); font-size:26px; font-weight:700;}
+  .steps{counter-reset:s; display:grid; gap:12px;}
+  .step{position:relative; background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 20px 16px 62px;}
+  .step::before{counter-increment:s; content:counter(s); position:absolute; left:16px; top:16px; width:32px; height:32px; border-radius:50%; background:linear-gradient(160deg,var(--indigo),var(--deep)); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:15px;}
+  .step h3{font-size:15.5px; margin-bottom:4px;}
+  .step p{font-size:13.8px; color:var(--muted);}
+  .step .tip{margin-top:8px; background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:7px 12px; font-size:13px; color:#92400e;}
+  .demo-box{margin-top:18px; background:linear-gradient(160deg,#eef0ff,#e7e9ff); border:1px solid #dfe2ff; border-radius:14px; padding:16px 20px; font-size:14px;}
+  .demo-box b.n{font-family:Consolas,monospace; color:var(--deep); font-size:15px;}
+  details{background:#fff; border:1px solid var(--line); border-radius:12px; padding:0; margin-bottom:10px; overflow:hidden;}
+  details summary{cursor:pointer; padding:13px 18px; font-weight:600; font-size:14.5px; list-style:none; position:relative;}
+  details summary::after{content:"+"; position:absolute; right:18px; color:var(--indigo); font-size:19px; font-weight:700;}
+  details[open] summary::after{content:"−";}
+  details summary:hover{background:#fafbff;}
+  details .ans{padding:2px 18px 15px; font-size:14px; color:#4b5563; border-top:1px dashed var(--line); padding-top:12px;}
+  .pill{display:inline-block; background:#eef0ff; color:var(--deep); border-radius:999px; padding:2px 12px; font-size:12.5px; font-weight:600; margin:0 6px 6px 0;}
+  .note{background:#fff7ed; border:1px solid #fed7aa; border-radius:12px; padding:14px 18px; font-size:14px; color:#7c2d12; margin-top:16px;}
+  .good{color:var(--ok); font-weight:700;}
+  footer{margin-top:52px; border-top:1px solid var(--line); padding:26px 20px 40px; text-align:center; color:var(--muted); font-size:13px;}
+  @media print{ nav{display:none;} .sec{padding:18px 0;} details{page-break-inside:avoid;} }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">
+    <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#4338CA"/></linearGradient></defs>
+      <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#lg)"/>
+      <rect x="11" y="40" width="6.5" height="13" rx="2.2" fill="#fff"/>
+      <rect x="21.5" y="34" width="6.5" height="19" rx="2.2" fill="#fff"/>
+      <rect x="32" y="27" width="6.5" height="26" rx="2.2" fill="#fff"/>
+      <rect x="42.5" y="20" width="6.5" height="33" rx="2.2" fill="#fff"/>
+      <circle cx="45" cy="20" r="10.5" fill="#F59E0B" stroke="#fff" stroke-width="1.8"/>
+      <text x="45" y="24.6" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">¥</text>
+    </svg>
+    财务工具箱
+  </span>
+  <a class="nl" href="#why">解决什么问题</a>
+  <a class="nl" href="#features">核心能力</a>
+  <a class="nl" href="#how">工作原理</a>
+  <a class="nl" href="#start">5 分钟试用</a>
+  <a class="nl" href="#quarter">季度流程</a>
+  <a class="nl" href="#data">数据投喂清单</a>
+  <a class="nl" href="#apis">API 数据接入</a>
+  <a class="nl" href="#outputs">交付物</a>
+  <a class="nl" href="#faq">常见问题</a>
+  <a class="nl" href="#security">数据安全</a>
+  <a class="nl" href="#license">授权</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-logo">
+      <svg width="110" height="110" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#818CF8"/><stop offset="1" stop-color="#4338CA"/></linearGradient></defs>
+        <rect x="1" y="1" width="62" height="62" rx="14" fill="url(#lg2)"/>
+        <rect x="11" y="40" width="6.5" height="13" rx="2.2" fill="#fff"/>
+        <rect x="21.5" y="34" width="6.5" height="19" rx="2.2" fill="#fff"/>
+        <rect x="32" y="27" width="6.5" height="26" rx="2.2" fill="#fff"/>
+        <rect x="42.5" y="20" width="6.5" height="33" rx="2.2" fill="#fff"/>
+        <circle cx="45" cy="20" r="10.5" fill="#F59E0B" stroke="#fff" stroke-width="1.8"/>
+        <text x="45" y="24.6" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">¥</text>
+      </svg>
+    </div>
+    <div>
+      <h1>亚马逊一人公司财务系统<br><span style="font-size:19px; opacity:.9;">原始单据进 → 财务报表、看板、代账交付物出</span></h1>
+      <p class="sub">专为亚马逊个人卖家 / 一人公司设计的本地财务工具：不做手工记账，把后台导出的原始单据放进对应文件夹，一键跑出带公式口径的财务看板和给代账公司的 Excel 交付表。</p>
+      <div class="badges">
+        <span class="badge">Windows</span><span class="badge">Python 3.9+</span><span class="badge">纯本地运行 · 数据不出电脑</span><span class="badge">多公司 · 多站点（US/UK/DE/AU/JP）</span><span class="badge">v0.1.0</span>
+      </div>
+      <div class="cta">
+        <a class="primary" href="#start">▶ 5 分钟试用</a>
+        <a class="ghost" href="#how">它是怎么工作的</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 30 秒摘要 -->
+  <div class="sec">
+    <div class="card" style="border-left:4px solid var(--gold);">
+      <b>30 秒看懂本页：</b>
+      双击 <code>安装依赖.bat</code> 装依赖 → 双击 <code>run_demo.bat</code> 用内置示例公司跑一遍全流程 → 双击
+      <code>安装桌面图标.bat</code> 把「财务工具箱」装到桌面 → 用向导建自己的公司 → 每季度把原始单据放进文件夹、点一次「季度结算」。
+      你不需要记账，所有数字由脚本从单据直接算出，每个数字都能点开看公式和数据来源。
+      不想手动下载数据？还有<b>领星 ERP API</b>（已实测）与<b>亚马逊 SP-API</b>（Beta）两条拉取通道，见下方「API 数据接入」。
+    </div>
+  </div>
+
+  <!-- 解决什么问题 -->
+  <section class="sec" id="why">
+    <h2>它解决什么问题</h2>
+    <p class="lead">跨境小团队的财务痛点，大多不是"不会算"，而是"单据散落、口径混乱、找代账说不清"。本产品把这件事变成两条线：<b>你只管投单据</b>，<b>算账交给脚本</b>。</p>
+    <div class="card" style="padding:0; overflow:hidden;">
+      <table>
+        <thead><tr><th style="width:42%;">没有这套工具时</th><th>用了之后</th></tr></thead>
+        <tbody>
+          <tr><td>Excel 手工记账，每月记账几小时，还容易漏</td><td>不记账。单据放进文件夹即完成"录入"</td></tr>
+          <tr><td>亚马逊后台账单、银行流水、万里汇、信用卡各是一套数，对不上</td><td>脚本按季度自动勾稽，差异显式列出来</td></tr>
+          <tr><td>汇率、广告费、VAT 的口径全凭记忆，过一季就忘</td><td>口径写进 config 与报表说明，<b>每个数字旁边都有公式和数据来源</b></td></tr>
+          <tr><td>给代账的解释成本高，来回改表</td><td>标准交付表 <code>网店收入数据_终版.xlsx</code>，口径+来源说明齐全，代账可验</td></tr>
+          <tr><td>多了几家公司/站点后彻底乱掉</td><td>一家公司一个目录、一套配置，年度看板自动汇总</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 核心能力 -->
+  <section class="sec" id="features">
+    <h2>核心能力</h2>
+    <p class="lead">全部能力围绕一条原则：<b>原始单据是唯一事实来源，脚本只做确定性计算</b>。</p>
+    <div class="grid g3">
+      <div class="card feat"><div class="ic">📥</div><h3>只投原始单据，或走 API</h3><p>交易明细 CSV、银行流水、万里汇、信用卡 PDF、采购发票——下载后放进对应季度文件夹即可。不想手动下载？领星 ERP API 与亚马逊 SP-API（Beta）两条拉取通道可选。</p></div>
+      <div class="card feat"><div class="ic">⚙️</div><h3>一键全链生成</h3><p><code>generate_all.py</code> 按顺序跑完整条管道：解析 → 分类 → 汇总 → 勾稽 → 出 Excel/HTML，任何一步失败显式报错，绝不静默用错数据。</p></div>
+      <div class="card feat"><div class="ic">📊</div><h3>带公式的财务看板</h3><p>季度报表 + 跨公司年度看板：收入、采购、人工、平台费、VAT、净利润……每个数字旁标注计算公式，点开"数据来源"可溯源到具体文件。</p></div>
+      <div class="card feat"><div class="ic">🧾</div><h3>代账/税务交付物</h3><p>标准交付表（含 VAT 版本自动命名）、财务外包汇总表、亚马逊推送对账，直接发给代账公司，口径解释已写在表内。</p></div>
+      <div class="card feat"><div class="ic">📋</div><h3>数据盘点</h3><p>一键列出本季度还缺哪些单据、缺的<a href="#data">去后台哪里下载</a>，季度开始照单投喂即可，不再靠记忆。</p></div>
+      <div class="card feat"><div class="ic">🏪</div><h3>多公司多站点</h3><p>向导 2 分钟建一家公司（US/UK/DE/AU/JP），广告口径、VAT、敏感词等公司差异全部配置化；桌面「财务工具箱」菜单里切换操作。</p></div>
+    </div>
+  </section>
+
+  <!-- 工作原理 -->
+  <section class="sec" id="how">
+    <h2>工作原理</h2>
+    <p class="lead">整条链路在<b>你自己的电脑上</b>运行，不依赖任何云服务。</p>
+    <div class="flow">
+      <div class="node"><b>① 你投原始单据</b><small>亚马逊后台 / 网银 / 万里汇 / 供应商开票导出<br>放进 站点数据/ 与 国内数据/ 的对应季度文件夹</small></div>
+      <div class="arrow">→</div>
+      <div class="node"><b>② 脚本管道</b><small>解析单据 → 按站点/月份归集 → 按配置口径计成本与税费 → 季度勾稽</small></div>
+      <div class="arrow">→</div>
+      <div class="node"><b>③ 报表与看板</b><small>Excel 交付物 + HTML 报表总入口 + 带公式口径的财务看板</small></div>
+    </div>
+    <div class="note">⚙️ <b>公司差异全部在 config.yaml 里</b>：站点与币种、广告费口径（交易明细拆出 / 广告账单）、是否启用 VAT、工资与社保基数、敏感词表。脚本本身不含任何一家公司的写死信息，同一套脚本可服务任意公司。</div>
+  </section>
+
+  <!-- 5 分钟试用 -->
+  <section class="sec" id="start">
+    <h2>5 分钟试用（用内置示例公司）</h2>
+    <p class="lead">发布包内带一家<b>虚构数据</b>的示例公司「01-店铺财务汇总-示例演示」，无需任何真实数据即可体验全流程。</p>
+    <div class="steps">
+      <div class="step"><h3>装环境</h3><p>电脑需已安装 <b>Python 3.9+</b>（安装时勾选 <b>Add python.exe to PATH</b>）。然后双击发布包根目录的 <code>安装依赖.bat</code>，等待自动安装完成。</p></div>
+      <div class="step"><h3>跑示例</h3><p>双击 <code>run_demo.bat</code>。约 30 秒跑完示例公司整个季度流程，并自动打开报表总入口 <code>index.html</code>。</p>
+        <div class="tip">你会看到示例数字（虚构演示数据）：季度收入 <b>¥169,150.00</b>、净利润 <b>¥79,740.40</b>，以及采购、人工、平台费等分项——先感受一下"报表长什么样"。</div></div>
+      <div class="step"><h3>装桌面图标（可选但推荐）</h3><p>双击 <code>安装桌面图标.bat</code>，桌面出现「财务工具箱」图标。以后所有操作从它进，不用再翻文件夹。不想要了双击 <code>卸载桌面图标.bat</code>。</p></div>
+      <div class="step"><h3>逛一逛看板与交付物</h3><p>在 <code>生成报表/index.html</code> 里点开各张表；重点看 <b>网店收入数据_终版</b>（这就是以后每季度发给代账的表）和季度结账状态总控。Excel 里收入/利润列保留了公式，可逐格核对。</p></div>
+      <div class="step"><h3>建自己的公司</h3><p>桌面「财务工具箱」菜单选 <b>[2] 新建公司</b>（或双击 <code>新建公司向导.py</code>）。回答 4 个问题：公司名、店铺名、站点、结算期间——向导自动生成公司目录、配置和数据文件夹骨架。</p>
+        <div class="tip">建完公司先跑一次 <b>[4] 季度数据盘点</b>：它会列出本季度还缺哪些单据、每样去后台哪里下载。</div></div>
+    </div>
+  </section>
+
+  <!-- 季度流程 -->
+  <section class="sec" id="quarter">
+    <h2>每季度的固定动作（就 3 步）</h2>
+    <div class="flow">
+      <div class="node"><b>① 盘点</b><small>工具箱 [4] 季度数据盘点<br>看缺哪些单据</small></div>
+      <div class="arrow">→</div>
+      <div class="node"><b>② 投单据</b><small>按盘点清单下载<br>放进对应季度文件夹</small></div>
+      <div class="arrow">→</div>
+      <div class="node"><b>③ 结算</b><small>工具箱 [3] 季度结算<br>全链生成 → 自动打开报表</small></div>
+    </div>
+    <p class="lead" style="margin-top:16px;">季度结束时再点一次 <b>[5] 年度看板</b>，所有公司、所有季度的收入与利润自动汇总成一份总看板。</p>
+  </section>
+
+  <!-- 数据投喂清单 -->
+  <section class="sec" id="data">
+    <h2>数据投喂清单（照单放文件）</h2>
+    <p class="lead">所有单据都是<b>只读投喂</b>：脚本不修改、不移动你的原始文件。按季度建子目录（如 <code>2026Q2</code>）归档。</p>
+    <div class="card" style="padding:0; overflow:hidden;">
+      <table>
+        <thead><tr><th>单据</th><th>放到哪里</th><th>从哪里下载</th><th>必要性</th></tr></thead>
+        <tbody>
+          <tr><td>交易明细表（每月 1 个 CSV）</td><td><code>站点数据/美国/交易明细表/2026Q2/</code></td><td>卖家后台 → Payments → 交易明细，按月导出 CSV</td><td><span class="tag must">必需</span></td></tr>
+          <tr><td>结算单</td><td><code>站点数据/美国/结算单/2026Q2/</code></td><td>Payments → Statement View</td><td><span class="tag rec">建议</span></td></tr>
+          <tr><td>广告费账单（statement CSV / 发票 PDF）</td><td><code>站点数据/美国/广告费账单/2026Q2/</code></td><td>广告后台 → Billing 导出</td><td><span class="tag must">有广告时必需</span></td></tr>
+          <tr><td>月度仓储费 / 长期仓储费 / 入库配置费 / 库存分类账</td><td><code>站点数据/美国/&lt;对应文件夹&gt;/2026Q2/</code></td><td>后台对应报告页导出 CSV</td><td><span class="tag opt">可选</span></td></tr>
+          <tr><td>对公银行流水（.xls/.xlsx）</td><td><code>国内数据/银行流水/2026Q2/</code></td><td>对公网银导出电子流水</td><td><span class="tag must">必需</span></td></tr>
+          <tr><td>万里汇动账明细（.xlsx）</td><td><code>国内数据/万里汇/2026Q2/</code></td><td>WorldFirst → 动账明细导出</td><td><span class="tag must">必需</span></td></tr>
+          <tr><td>法人信用卡账单（PDF）</td><td><code>国内数据/信用卡账单/2026Q2/</code></td><td>信用卡 App/网银下载月度账单</td><td><span class="tag must">有卡扣时必需</span></td></tr>
+          <tr><td>人民币汇率中间价（Excel）</td><td><code>国内数据/汇率资料/2026Q2/</code></td><td>国家外汇管理局官网下载月度表</td><td><span class="tag must">必需</span></td></tr>
+          <tr><td>采购/物流发票（PDF/Excel）</td><td><code>国内数据/采购物流发票/2026Q2/</code></td><td>供应商开票后保存</td><td><span class="tag rec">建议</span>（自动解析价税合计计成本）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">📁 多站点公司按站点建对应文件夹（美国 / 英国 / 德国 / 澳洲 / 日本）。记不住就跑一次 <b>数据盘点</b>——缺什么、放哪里、去哪下，全部列出来。</div>
+  </section>
+
+  <!-- API 数据接入 -->
+  <section class="sec" id="apis">
+    <h2>API 数据接入（不想手动下载？）</h2>
+    <p class="lead">手动投喂始终可用；下面两条 API 通道是<b>可选加速器</b>，都在公司目录的 <code>config.yaml</code> 里配置，桌面工具箱菜单 [7]/[8] 一键拉取。</p>
+    <div class="card" style="padding:0; overflow:hidden;">
+      <table>
+        <thead><tr><th>接入方式</th><th>拉到什么</th><th>需要准备</th><th>状态</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>手动投喂</b>（默认）<br><small style="color:var(--muted);">工具箱 [3]/[4]</small></td>
+            <td>全部数据：交易明细、结算单、广告账单、银行流水、万里汇、信用卡、发票</td>
+            <td>无——从各后台下载放进文件夹即可</td>
+            <td><span class="tag rec">始终可用</span></td>
+          </tr>
+          <tr>
+            <td><b>领星 ERP API</b><br><small style="color:var(--muted);">工具箱 [7]</small></td>
+            <td>结算汇总（回款）+ 按 MSKU 利润报表，落到 <code>站点数据/领星数据/</code> 作交叉核对源</td>
+            <td>领星开放平台 appId/appSecret + 本机出口 IP 加白名单；写入 config 的 <code>lingxing:</code> 段</td>
+            <td><span class="tag rec">已实测</span></td>
+          </tr>
+          <tr>
+            <td><b>亚马逊 SP-API</b><br><small style="color:var(--muted);">工具箱 [8]</small></td>
+            <td>结算报表（与后台同源）→ 自动转成与手工导出<b>同构的交易明细 CSV</b>，直接进管道</td>
+            <td>亚马逊开发者自授权应用（refresh_token）+ IAM 用户密钥；写入 config 的 <code>sp_api:</code> 段</td>
+            <td><span class="tag must">Beta</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="demo-box" style="margin-top:14px;">
+      <b>安全口径不变：</b>API 只从平台<b>拉取</b>数据到本机，没有任何上传动作；领星凭据与 SP-API 密钥都存在你自己公司的 config.yaml 里，
+      对外分享仍走脱敏脚本。SP-API 为 Beta 能力：转换按金额类型映射并记录告警，<b>首月请与手工导出核对一次口径</b>后再常态化使用。
+    </div>
+  </section>
+
+  <!-- 交付物 -->
+  <section class="sec" id="outputs">
+    <h2>每个季度你会得到什么</h2>
+    <div class="grid g2">
+      <div class="card feat"><h3>📉 站点财务汇总表 + 分项费用汇总表</h3><p>每个站点一份：月度收入、成本费用结构、平台隐形成本（仓储、配送、佣金、广告、VAT…）拆到分项。</p></div>
+      <div class="card feat"><h3>🏦 国内对公流水总表</h3><p>银行流水自动分类（进货 / 物流 / 工资 / 运营…），与站点数据互相印证。</p></div>
+      <div class="card feat"><h3>🧾 网店收入数据_终版.xlsx（代账交付）</h3><p>标准交付表：口径说明 + 数据来源齐全，收入/利润列保留 Excel 公式可验。启用 VAT 的公司自动生成「含VAT」版本。</p></div>
+      <div class="card feat"><h3>✅ 季度结账状态总控</h3><p>每张表的状态与勾稽结果一屏看清：哪些已生成、哪些数据缺失、哪些数字对不上。</p></div>
+      <div class="card feat"><h3>📊 年度公司财务看板</h3><p>跨公司 × 跨季度汇总：收入、成本、净利润与净利率，每个数字带公式口径（北极星交付物）。</p></div>
+      <div class="card feat"><h3>🔁 亚马逊推送对账</h3><p>亚马逊推送（转付）数据与自算数据自动对账，差异中性说明文案可直接用于税务报送留档。</p></div>
+    </div>
+  </section>
+
+  <!-- 常见问题 -->
+  <section class="sec" id="faq">
+    <h2>常见问题</h2>
+    <details><summary>双击 bat 一闪而过 / 提示找不到 python？</summary><div class="ans">先安装 Python（python.org 下载，安装时<b>务必勾选 Add python.exe to PATH</b>），装完重开文件夹再双击。也可先双击 <code>安装依赖.bat</code>，它会检测并给出提示。</div></details>
+    <details><summary>安装依赖很慢或失败？</summary><div class="ans">可改用国内镜像：打开命令行进入发布包目录，执行 <code>pip install -i https://pypi.tuna.tsinghua.edu.cn/simple -r AI技能包母本\工具脚本\requirements.txt</code>。</div></details>
+    <details><summary>运行时报"缺少汇率数据"？</summary><div class="ans">这是<b>保护机制</b>：脚本宁可不跑，也绝不拿旧季度的汇率算新季度。把本季度《人民币汇率中间价》Excel 放进 <code>国内数据/汇率资料/&lt;期间&gt;/</code>（Sheet0 格式，值为中间价×100）即可重跑。</div></details>
+    <details><summary>盘点提示"文件在基本目录，未归入季度子目录"？</summary><div class="ans">把该文件移动到对应季度的子文件夹（如 <code>交易明细表/2026Q2/</code>）。这是防止不同季度的单据混算的保护提示。</div></details>
+    <details><summary>算出来的数字和预期不一致？</summary><div class="ans">先看报表里的<b>口径说明</b>与勾稽差异页。常见原因：广告费口径（交易明细拆出 vs 广告账单，改 config 的 <code>ad_cost_source</code>）、结算单跨期、汇率取值。所有数字都能通过"数据来源"溯源到具体单据文件。</div></details>
+    <details><summary>我的站点是日本站/澳洲站，支持吗？</summary><div class="ans">向导支持 US / UK / DE / AU / JP 五个站点，可多选组合。UK/DE 公司自动启用 VAT 交付口径。</div></details>
+    <details><summary>API 接入（领星 / SP-API）需要什么条件？</summary><div class="ans">领星：在领星开放平台创建应用拿到 appId/appSecret，并把本机出口 IP 加入白名单，凭据填进公司 config 的 <code>lingxing:</code> 段即可（工具箱 [7]）。SP-API（Beta）：需要在亚马逊开发者后台做自授权（拿到 refresh_token）并准备一个 IAM 用户的访问密钥，填进 <code>sp_api:</code> 段（工具箱 [8]）。两条通道都只把数据拉到本机，不上传任何内容；配置不填也不影响手动投喂。</div></details>
+    <details><summary>我的财务数据会被上传吗？</summary><div class="ans">不会。全链路在你本机运行，脚本不包含任何上传逻辑；领星/SP-API 通道也是单向<b>拉取</b>到你本机。唯一对外动作是你主动运行"对外分享"脚本，它也只导出<b>脱敏白名单内容</b>（真实数据文件、敏感词命中内容一律排除）。</div></details>
+    <details><summary>换电脑 / 用第二家公司怎么办？</summary><div class="ans">整个发布包拷到新电脑、装好 Python 依赖即可继续用；每家公司一个独立目录互不干扰。<code>同步母本.py</code> 保证各公司脚本与母本一致，升级脚本只改母本、一键分发。</div></details>
+  </section>
+
+  <!-- 数据安全 -->
+  <section class="sec" id="security">
+    <h2>数据安全承诺</h2>
+    <div class="grid g2">
+      <div class="card feat"><h3>🔒 纯本地运行</h3><p>报表生成、看板、勾稽全部在本机完成，产品不含任何上传/遥测代码。</p></div>
+      <div class="card feat"><h3>📄 原始单据只读</h3><p>脚本只读取你的单据文件，不修改、不移动、不删除任何原始数据。</p></div>
+      <div class="card feat"><h3>🎭 对外必脱敏</h3><p>把报表发给外部前，用内置脱敏分享脚本导出——公司名、店铺名、金额等敏感信息按你 config 里的词表自动替换，且拒绝在词表为空时导出。</p></div>
+      <div class="card feat"><h3>⏪ 可回滚</h3><p>各公司目录建议用本地 git 留版本，任何误操作都能回到上一版。</p></div>
+    </div>
+  </section>
+
+  <!-- 授权 -->
+  <section class="sec" id="license">
+    <h2>授权与支持</h2>
+    <div class="card">
+      <p>本软件为<b>源码可见的商业软件</b>：内置示例公司可免费体验全部流程；将本软件用于自己店铺/公司的实际账务需要购买授权。授权条款见发布包内 <code>LICENSE</code>。</p>
+      <p style="margin-top:10px;">
+        <span class="pill">试用：run_demo.bat</span>
+        <span class="pill">文档：QUICKSTART.md</span>
+        <span class="pill">产品主页：README.md</span>
+      </p>
+      <p class="lead" style="margin-top:8px; margin-bottom:0;">遇到问题：先看本页「常见问题」，再看 <code>QUICKSTART.md</code> 的「常见问题」章节；仍未解决请联系销售/支持渠道（见购买页或 LICENSE 联系方式）。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  亚马逊一人公司财务系统（amazon-finance-toolkit）· v0.1.0 · 本页为离线文档，无需联网即可查看<br>
+  示例数据均为虚构演示数据，不构成任何真实财务结论 © 2026 版权所有，详见 LICENSE
+</footer>
+
+</body>
+</html>

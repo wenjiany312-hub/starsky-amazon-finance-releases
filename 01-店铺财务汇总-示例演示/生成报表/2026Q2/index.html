@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026年Q2 店铺财务报表总览</title>
+<style>
+  :root { --bg:#f5f6fa; --card:#fff; --ink:#1e293b; --muted:#64748b; --line:#e2e8f0; --accent:#4f46e5; }
+  * { box-sizing:border-box; }
+  body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); margin:0; padding:40px 20px; }
+  .wrap { max-width:1120px; margin:0 auto; }
+  header { text-align:center; margin-bottom:28px; }
+  header h1 { font-size:2rem; font-weight:800; margin:0 0 8px; }
+  header p { color:var(--muted); margin:0; }
+  .close-status { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:22px; margin-bottom:24px; }
+  .close-status-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:18px; }
+  .close-status h2 { font-size:1.25rem; margin:0 0 6px; color:var(--ink); }
+  .close-status p { color:var(--muted); margin:0; line-height:1.55; }
+  .status-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  .status-card { border:1px solid var(--line); border-radius:8px; padding:14px; background:#fbfdff; }
+  .status-card-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+  .status-card h3 { font-size:1rem; margin:0; }
+  .status-links { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .status-links a { font-size:.86rem; color:var(--accent); text-decoration:none; border:1px solid #c7d2fe; border-radius:999px; padding:4px 9px; background:#eef2ff; }
+  .status-badge { display:inline-flex; align-items:center; border-radius:999px; padding:5px 10px; font-size:.82rem; font-weight:700; white-space:nowrap; }
+  .status-badge.ok { background:#dcfce7; color:#166534; }
+  .status-badge.warn { background:#fef3c7; color:#92400e; }
+  .status-badge.bad { background:#fee2e2; color:#991b1b; }
+  .business-summary { border:1px solid var(--line); border-radius:8px; background:#fff; padding:16px; margin-bottom:18px; }
+  .business-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:14px; }
+  .business-head h3 { font-size:1.08rem; margin:0 0 6px; color:var(--ink); }
+  .profit-pill { display:inline-flex; border-radius:999px; padding:5px 12px; font-weight:700; white-space:nowrap; }
+  .profit-pill.gain { background:#dcfce7; color:#166534; }
+  .profit-pill.loss { background:#fee2e2; color:#991b1b; }
+  .metric-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  .metric { border:1px solid var(--line); border-radius:8px; background:#fbfdff; padding:12px; }
+  .metric span { display:block; color:var(--muted); font-size:.82rem; margin-bottom:6px; }
+  .metric b { font-size:1.12rem; }
+  .pos { color:#166534; }
+  .neg { color:#dc2626; }
+  .cost-line,.attention-line,.summary-note { color:var(--muted); font-size:.9rem; line-height:1.55; margin-top:12px; }
+  .attention-line { border-left:3px solid #f59e0b; padding-left:10px; }
+  .site-table-wrap { overflow:auto; margin-top:14px; }
+  .site-table { width:100%; border-collapse:collapse; font-size:.9rem; min-width:760px; }
+  .site-table th,.site-table td { border-bottom:1px solid var(--line); padding:9px 10px; text-align:left; }
+  .site-table th { background:#f8fafc; color:#475569; }
+  .site-table .num { text-align:right; font-variant-numeric:tabular-nums; }
+  .group { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 24px; margin-bottom:20px; }
+  .group h2 { font-size:1.05rem; margin:0 0 12px; color:var(--accent); }
+  .group ul { list-style:none; margin:0; padding:0; }
+  .group li { border-bottom:1px solid var(--line); }
+  .group li:last-child { border-bottom:none; }
+  .group a { display:block; padding:12px 4px; color:var(--ink); text-decoration:none; font-size:1rem; transition:color .15s; }
+  .group a:hover { color:var(--accent); }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; margin-top:24px; }
+  @media(max-width:760px) { .status-grid,.metric-grid { grid-template-columns:1fr; } .close-status-head,.business-head { display:block; } .close-status-head>.status-badge,.business-head>.profit-pill { margin-top:10px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>2026年Q2 店铺财务报表总览</h1>
+    <p>共 11 份报表/表格 · 生成于 2026-12-20 16:11</p>
+  </header>
+  
+    <section class="close-status">
+      <div class="close-status-head">
+        <div>
+          <h2>季度结账状态</h2>
+          <p>2026年Q2 · 生成时间 2026-12-20 16:11</p>
+        </div>
+        <span class="status-badge ok">已就绪</span>
+      </div>
+      
+      <section class="business-summary">
+        <div class="business-head">
+          <div>
+            <h3>经营总览</h3>
+            <p>示例贸易有限公司 · DemoStore · 1 个站点（美国站） · 示例演示（虚构数据）</p>
+          </div>
+          <span class="profit-pill gain">盈利</span>
+        </div>
+        <div class="metric-grid">
+          <div class="metric"><span>综合收入</span><b>¥169,150.00</b></div>
+          <div class="metric"><span>综合成本费用</span><b>¥89,409.60</b></div>
+          <div class="metric"><span>净利润</span><b class="pos">¥79,740.40</b></div>
+          <div class="metric"><span>净利率</span><b>47.1%</b></div>
+        </div>
+        <div class="cost-line">
+          采购/物流 ¥4,700.00 · 广告 ¥26,230.00 · 平台费 ¥32,726.00 · 人工 ¥25,650.00 · 万里汇手续费提现(元) ¥103.60 · 亚马逊信用卡扣费(非广告)(元) ¥0.00
+        </div>
+        
+        <div class="site-table-wrap">
+          <table class="site-table">
+            <thead><tr><th>站点</th><th>收入</th><th>广告费</th><th>平台费</th><th>站点利润</th><th>状态</th></tr></thead>
+            <tbody>
+          <tr>
+            <td>亚马逊(美国站)</td>
+            <td class="num">¥169,150.00</td>
+            <td class="num">¥26,230.00</td>
+            <td class="num">¥32,726.00</td>
+            
+            <td class="num pos">¥79,740.40</td>
+            <td>盈利</td>
+          </tr></tbody>
+          </table>
+        </div>
+        <p class="summary-note">说明：上方“综合净利润”使用发给外包财务的交付口径，公共成本未拆分到单站点；成本构成见上行，各数字口径见交付表数据来源说明。</p>
+      </section>
+      <div class="status-grid">
+            <article class="status-card">
+              <div class="status-card-head"><h3>站点财务汇总</h3><span class="status-badge ok">已就绪</span></div>
+              <p>1/1 个启用站点已生成</p>
+              <div class="status-links"><a href="2026年Q2美国站财务汇总表.html">美国站财务汇总表</a></div>
+            </article>
+            <article class="status-card">
+              <div class="status-card-head"><h3>站点分项费用</h3><span class="status-badge ok">已就绪</span></div>
+              <p>1/1 个启用站点已生成</p>
+              <div class="status-links"><a href="2026年Q2美国站分项费用汇总表.html">美国站分项费用汇总表</a></div>
+            </article>
+            <article class="status-card">
+              <div class="status-card-head"><h3>国内资金 / 费用</h3><span class="status-badge ok">已就绪</span></div>
+              <p>4 个国内资金文件已生成</p>
+              <div class="status-links"><a href="2026年Q2国内对公流水总表.html">2026年Q2国内对公流水总表</a><a href="信用卡亚马逊专项扣款看板.html">信用卡亚马逊专项扣款看板</a><a href="信用卡亚马逊专项扣款明细.xlsx">信用卡亚马逊专项扣款明细</a><a href="万里汇资金看板.html">万里汇资金看板</a></div>
+            </article>
+            <article class="status-card">
+              <div class="status-card-head"><h3>发给外包财务的数据</h3><span class="status-badge ok">已就绪</span></div>
+              <p>网店收入数据已生成</p>
+              <div class="status-links"><a href="2026年Q2网店收入数据_终版.html">2026年Q2网店收入数据_终版</a><a href="2026年Q2网店收入数据_终版.xlsx">2026年Q2网店收入数据_终版</a></div>
+            </article>
+            <article class="status-card">
+              <div class="status-card-head"><h3>财务外包交付包</h3><span class="status-badge ok">已就绪</span></div>
+              <p>可打包 7 个正式文件；ZIP 已生成</p>
+              <div class="status-links"><a href="2026年Q2财务外包交付包.zip">2026年Q2财务外包交付包</a></div>
+            </article></div>
+    </section>
+  
+        <section class="group">
+            <h2>季度结账状态总控</h2>
+            <ul><li><a href="2026年Q2季度结账状态总控.html">2026年Q2季度结账状态总控</a></li>
+</ul>
+        </section>
+        <section class="group">
+            <h2>站点财务汇总</h2>
+            <ul><li><a href="2026年Q2美国站财务汇总表.html">2026年Q2美国站财务汇总表</a></li>
+</ul>
+        </section>
+        <section class="group">
+            <h2>站点分项费用</h2>
+            <ul><li><a href="2026年Q2美国站分项费用汇总表.html">2026年Q2美国站分项费用汇总表</a></li>
+</ul>
+        </section>
+        <section class="group">
+            <h2>国内资金 / 费用</h2>
+            <ul><li><a href="2026年Q2国内对公流水总表.html">2026年Q2国内对公流水总表</a></li>
+<li><a href="万里汇资金看板.html">万里汇资金看板</a></li>
+<li><a href="信用卡亚马逊专项扣款明细.xlsx">信用卡亚马逊专项扣款明细（Excel）</a></li>
+<li><a href="信用卡亚马逊专项扣款看板.html">信用卡亚马逊专项扣款看板</a></li>
+</ul>
+        </section>
+        <section class="group">
+            <h2>数据明细 / 审计包</h2>
+            <ul><li><a href="2026年Q2财务外包数据汇总表.html">2026年Q2财务外包数据汇总表</a></li>
+<li><a href="2026年Q2财务外包数据汇总表.xlsx">2026年Q2财务外包数据汇总表（Excel）</a></li>
+</ul>
+        </section>
+        <section class="group">
+            <h2>发给外包财务的数据</h2>
+            <ul><li><a href="2026年Q2网店收入数据_终版.html">2026年Q2网店收入数据</a></li>
+<li><a href="2026年Q2网店收入数据_终版.xlsx">2026年Q2网店收入数据（Excel）</a></li>
+</ul>
+        </section>
+  <footer>由「店铺财务汇总系统」自动生成 · 点击任一报表用浏览器查看</footer>
+</div>
+</body>
+</html>

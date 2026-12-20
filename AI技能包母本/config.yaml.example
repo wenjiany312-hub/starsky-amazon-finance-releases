@@ -1,0 +1,147 @@
+# ══════════════════════════════════════════════════════════════
+#  店铺财务汇总系统 · 主配置文件（示例模板）
+#  复制本文件到公司目录改名为 config.yaml，填入真实值即可，无需改代码
+#  ⚠ 填入真实供应商/人名/账号后即含敏感信息——对外分享务必用
+#    工具脚本/create_public_share_package.py 生成脱敏包
+# ══════════════════════════════════════════════════════════════
+
+period: 2026Q2            # 结算期间（换季度时修改，如 2026Q2、2027Q1）
+period_label: 2026年Q2     # 报表标题里显示的期间文字
+company: "示例贸易有限公司"   # 公司名称（可留空）
+company_short: "示例贸易"    # 简称（可选）
+company_legal: "示例贸易有限公司" # 营业执照法定全名
+store_name: "MyStore"     # 店铺名（报表与交付表显示）
+outsourcing_city: "外包财务代账" # 合作代账所在地或团队名
+bank_name: "企业对公基本户"  # 对公基本户开户行
+handoff_mode: "standard"  # standard | shenzhen | meizhou
+owner_name: "法人/股东"     # 法人或主要股东姓名（用于往来与报销勾稽）
+store_stage: ""           # 店铺阶段备注（可选，显示在结账状态页）
+vat_enabled: true         # 交付表是否含 VAT 列
+
+# ---------- 需要结算的亚马逊站点 ----------
+# folder 对应 站点数据/ 下的目录名；enabled: false 表示本期不结算
+sites:
+  - {code: US, name: 美国站, currency: USD, symbol: "$", enabled: true}
+  - {code: UK, name: 英国站, currency: GBP, symbol: "£", enabled: true}
+  - {code: DE, name: 德国站, currency: EUR, symbol: "€", enabled: true}
+
+# ---------- 人民币汇率中间价 ----------
+# 来源必须是中国外汇交易中心(CFETS)/央行公布的中间价。
+# 三种填法（按优先级）：
+#   1) 把汇率中间价 Excel 放到 国内数据/汇率资料/<季度>/ 下，让 AI 助手提取填入
+#   2) 让 AI 助手联网查询后填入（AI 必须注明来源日期并请你确认）
+#   3) 手工填写
+# 月均价用于折算利润；逐日价按季度放在 国内数据/汇率资料/<季度>/，
+# 站点脚本直接从该目录加载（缺失时报错，绝不静默用旧汇率）。
+rates:
+  monthly:
+    USD: {"2026-04": 6.8683, "2026-05": 6.8385, "2026-06": 6.8154}
+    GBP: {"2026-04": 9.2133, "2026-05": 9.1927, "2026-06": 9.0662}
+    EUR: {"2026-04": 8.0141, "2026-05": 7.9606, "2026-06": 7.8311}
+
+# ---------- 发给外包财务的交付口径 ----------
+# 成本块固定顺序：采购/物流 → 广告发票 → 平台费 → 人工 → extras → 利润
+# extras 可选 key：worldfirst_fee / creditcard_fee / vat / reimbursement_fee / amazon_support_fee
+deliverable:
+  purchase_label: "汇总进货成本（汇总不出来可暂不填写）"   # 采购列表头（自动加期间前缀）
+  extras:
+    - {key: worldfirst_fee, label: "万里汇手续费提现(元)"}
+    - {key: creditcard_fee, label: "亚马逊信用卡扣费(非广告)(元)"}
+    - {key: vat, label: "VAT申报(人民币)", only_if_show_vat: true}
+  # 归并口径示例（把万里汇/信用卡/VAT 归并成两列）：
+  # extras:
+  #   - {key: reimbursement_fee, label: "公司报销费用(元)"}
+  #   - {key: amazon_support_fee, label: "亚马逊业务支持费用(元)"}
+  # reimbursement_include_creditcard: true   # 信用卡扣款并入公司报销费用
+  template_path: "测试数据/网店收入数据模板.xlsx"  # Excel 版式模板
+
+# ---------- 国内对公流水分类规则 ----------
+# 关键词命中“对方户名”即归入该类；AI 助手遇到无法归类的流水会询问你，
+# 并把确认后的新规则写回这里——系统会越用越准。
+domestic_rules:
+  payroll_note: "工资成本按应发/应承担口径确认，不按银行实付口径确认。"
+  payroll_accrual:
+    months: ["2026-04", "2026-05", "2026-06"]
+    employees:
+      - {name: 员工甲, monthly_salary: 0.00, monthly_social_security: 0.00, monthly_individual_income_tax: 0.00}
+  categories:
+    进货成本: [塑料, 卫生用品]
+    物流成本: [物流, 货运, 供应链]
+    工资: []
+    人工及运营费用: [记账, 管理]
+  # 特殊流水备注：按 户名+金额(+日期YYYYMMDD) 精确匹配
+  special_remarks:
+    # - {name: 张三, amount: 15000, date: "20260103", desc: 12月工资}
+    # - {name: 暂收款, amount: 1800.83, desc: 社保}
+
+# ---------- 采购/物流发票（两种来源，可同时用，按发票号自动去重） ----------
+manual_costs:
+  worldfirst_fee_rmb: null        # 万里汇提现手续费(元)，可由万里汇看板得出
+  creditcard_amazon_rmb: null     # 信用卡亚马逊扣款(元)，可由信用卡看板得出
+  purchase_logistics_invoices:
+    note: "采购/物流成本按当季度开票日期的发票价税合计确认；银行流水只作为付款核对。"
+    # 方式一：人工登记在下面（发票号用于去重）
+    invoices: []
+    # - {invoice_date: "2026-04-01", category: 采购产品, vendor: "供应商名称", amount_tax_included: 417.00, invoice_no: "发票号码"}
+    # 方式二：把发票 Excel/CSV/PDF 放进 国内数据/采购物流发票/<季度>/，脚本自动解析
+  # 报销/备用金核对（归并两列口径，可选；不配置则交付表不含公司报销列）
+  # reimbursement_reconciliation:
+  #   note: "公司报销费用按已报销付款+已开票未报销费用确认。"
+  #   bank_payments:
+  #     - {date: "2026-04-03", payee: 员工甲, category: 报销费用, amount: 3618.83, source: "报销汇总截图"}
+  #   expense_invoices:
+  #     - {invoice_date: "2026-06-24", category: 修车费, vendor: "维修公司", amount_tax_included: 1500.00, invoice_no: "发票号", payment_status: 未报销}
+  #   invoice_notes: []
+  vat:
+    UK: {amount: null, currency: GBP, month: "2026-04", source: ""}   # 英国 VAT 实缴
+    DE: {amount: null, currency: EUR}   # 德国 VAT 实缴
+
+# ---------- API 数据拉取（可选；手动投喂数据始终可用，二者可混用） ----------
+# 领星 ERP：结算汇总（回款）+ MSKU 利润报表，作交叉核对源
+# 拉取：python 工具脚本/fetch_lingxing.py [--period 2026Q3]（需 IP 白名单）
+lingxing:
+  enabled: false
+  base_url: "https://openapi.lingxing.com"
+  app_id: ""              # 领星开放平台 appId（敏感凭据，对外分享走脱敏脚本）
+  app_secret: ""
+  stores: []              # 每店两条：- sid: 12345  /  nickname: "别名-US"（后缀识别站点）
+
+# 亚马逊 SP-API（Beta）：结算报表 → 与手工导出同构的交易明细 CSV
+# 需要自授权应用（LWA refresh_token）+ IAM 用户密钥（SigV4 签名）
+# 拉取：python 工具脚本/fetch_sp_api.py [--period 2026Q3]；首月务必与手工导出核对口径
+sp_api:
+  enabled: false
+  region: "NA"            # NA=北美 / EU=欧洲 / FE=日本
+  refresh_token: ""
+  client_id: ""
+  client_secret: ""
+  aws_access_key: ""
+  aws_secret_key: ""
+  marketplace_id: "ATVPDKIKX0DER"
+  site: "美国"            # 站点数据/ 下的目录名（Beta 单店铺）
+
+# ---------- 多店铺防关联安全隔离与三大数据源接入策略（推荐默认开启隔离锁） ----------
+# ⚠ 亚马逊防关联铁律：同台电脑/同 IP 若存在多个亚马逊店铺，严禁同时开启多个店铺的 SP-API / Ads API 直连！
+# 推荐配置：一店一机一套系统；多店同机汇总时，仅主店可直连官方 API，其余副店保持 anti_association_lock: true 并走人工导出粘贴或 ERP 端口。
+data_sources:
+  store_role: "isolated_secondary"       # host_primary（本机唯一主店）| isolated_secondary（防关联隔离副店）
+  manual_upload_enabled: true            # 方式 1：人工后台导出后粘贴进季度目录（永远开启、零关联风险）
+  anti_association_lock: true            # 防关联保护锁：true 时物理屏蔽本机 SP-API / Ads API 调用
+  official_amazon_api_enabled: false     # 方式 2：官方直连（仅允许在 anti_association_lock: false 时开启）
+  allow_machine_global_credentials: false # 禁止副店回退读取 ~/.starsky-antigravity/config 全局密钥（防串店）
+  erp:                                   # 方式 3：第三方 ERP 端口（支持领星/优麦云/赛狐 × OpenAPI/MCP）
+    enabled: false
+    provider: "none"                     # none | lingxing | sellerspace(优麦云) | seefox(赛狐)
+    protocol: "openapi"                  # openapi | mcp
+    lifecycle_status: "expired_manual"   # active(正式启用) | trial(试用期中) | expired_manual(已到期转纯手动)
+    trial_expires_at: ""                 # 试用期截止日 YYYY-MM-DD（到期自动退回手动模式，历史数据保留）
+    base_url: ""
+    mcp_server: ""
+
+# ---------- 跨境收款主体公对公合规演进（可选） ----------
+treasury_compliance:
+  cutover_month: "2026-12"
+  legacy_account_type: "法人个人名下收款账户（过渡期）"
+  current_account_type: "公司抬头跨境企业收款户 -> 国内银行对公基本户（公对公闭环）"
+  domestic_bank_account: "企业对公银行基本户"
+  note: "记录从个人过渡收款户切换至公司抬头企业收款户的年月节点，自动校验公对公资金闭环。"

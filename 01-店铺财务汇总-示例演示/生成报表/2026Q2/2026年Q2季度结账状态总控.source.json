@@ -1,0 +1,157 @@
+{
+  "period_label": "2026年Q2",
+  "generated_at": "2026-12-20 16:11",
+  "overall_status": "OK",
+  "overall_label": "已就绪",
+  "business_summary": {
+    "source": "2026年Q2网店收入数据_终版.source.json",
+    "company": "示例贸易有限公司",
+    "stores": [
+      "DemoStore"
+    ],
+    "store_stage": "示例演示（虚构数据）",
+    "show_vat": false,
+    "cost_summary_groups": [
+      [
+        "采购/物流",
+        4700.0
+      ],
+      [
+        "广告",
+        26230.0
+      ],
+      [
+        "平台费",
+        32726.0
+      ],
+      [
+        "人工",
+        25650.0
+      ],
+      [
+        "万里汇手续费提现(元)",
+        103.6
+      ],
+      [
+        "亚马逊信用卡扣费(非广告)(元)",
+        0.0
+      ]
+    ],
+    "site_count": 1,
+    "enabled_site_names": [
+      "美国站"
+    ],
+    "site_rows": [
+      {
+        "site_code": "US",
+        "platform": "亚马逊(美国站)",
+        "store": "DemoStore",
+        "income": 169150.0,
+        "ad_fee": 26230.0,
+        "platform_fee": 32726.0,
+        "vat": 0.0,
+        "profit": 79740.4,
+        "profit_status": "盈利",
+        "profit_margin": 0.4714
+      }
+    ],
+    "accountant_total": {
+      "income": 169150.0,
+      "purchase_cost": 4700.0,
+      "ad_fee": 26230.0,
+      "platform_fee": 32726.0,
+      "labor": 25650.0,
+      "reimbursement_fee": 0.0,
+      "amazon_support_fee": 0.0,
+      "worldfirst_fee": 103.6,
+      "creditcard_fee": 0.0,
+      "vat": 0.0,
+      "cost_total": 89409.6,
+      "profit": 79740.4,
+      "profit_status": "盈利",
+      "profit_margin": 0.4714
+    }
+  },
+  "sections": [
+    {
+      "name": "站点财务汇总",
+      "status": "OK",
+      "detail": "1/1 个启用站点已生成",
+      "links": [
+        {
+          "name": "2026年Q2美国站财务汇总表.html",
+          "label": "美国站财务汇总表",
+          "href": "2026年Q2美国站财务汇总表.html"
+        }
+      ]
+    },
+    {
+      "name": "站点分项费用",
+      "status": "OK",
+      "detail": "1/1 个启用站点已生成",
+      "links": [
+        {
+          "name": "2026年Q2美国站分项费用汇总表.html",
+          "label": "美国站分项费用汇总表",
+          "href": "2026年Q2美国站分项费用汇总表.html"
+        }
+      ]
+    },
+    {
+      "name": "国内资金 / 费用",
+      "status": "OK",
+      "detail": "4 个国内资金文件已生成",
+      "links": [
+        {
+          "name": "2026年Q2国内对公流水总表.html",
+          "label": "2026年Q2国内对公流水总表",
+          "href": "2026年Q2国内对公流水总表.html"
+        },
+        {
+          "name": "信用卡亚马逊专项扣款看板.html",
+          "label": "信用卡亚马逊专项扣款看板",
+          "href": "信用卡亚马逊专项扣款看板.html"
+        },
+        {
+          "name": "信用卡亚马逊专项扣款明细.xlsx",
+          "label": "信用卡亚马逊专项扣款明细",
+          "href": "信用卡亚马逊专项扣款明细.xlsx"
+        },
+        {
+          "name": "万里汇资金看板.html",
+          "label": "万里汇资金看板",
+          "href": "万里汇资金看板.html"
+        }
+      ]
+    },
+    {
+      "name": "发给外包财务的数据",
+      "status": "OK",
+      "detail": "网店收入数据已生成",
+      "links": [
+        {
+          "name": "2026年Q2网店收入数据_终版.html",
+          "label": "2026年Q2网店收入数据_终版",
+          "href": "2026年Q2网店收入数据_终版.html"
+        },
+        {
+          "name": "2026年Q2网店收入数据_终版.xlsx",
+          "label": "2026年Q2网店收入数据_终版",
+          "href": "2026年Q2网店收入数据_终版.xlsx"
+        }
+      ]
+    },
+    {
+      "name": "财务外包交付包",
+      "status": "OK",
+      "detail": "可打包 7 个正式文件；ZIP 已生成",
+      "links": [
+        {
+          "name": "2026年Q2财务外包交付包.zip",
+          "label": "2026年Q2财务外包交付包",
+          "href": "2026年Q2财务外包交付包.zip"
+        }
+      ]
+    }
+  ]
+}

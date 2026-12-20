@@ -1,0 +1,54 @@
+# ══════════════════════════════════════════════════════════════
+#  示例演示公司 · 主配置（数据全部为虚构，仅用于演示流程）
+# ══════════════════════════════════════════════════════════════
+
+period: 2026Q2
+period_label: 2026年Q2
+company: "示例贸易有限公司"
+company_legal: "示例贸易有限公司"
+store_name: "DemoStore"
+store_stage: "示例演示（虚构数据）"
+vat_enabled: false
+
+sites:
+  - {code: US, name: 美国站, currency: USD, symbol: "$", enabled: true}
+
+rates:
+  monthly:
+    USD: {"2026-04": 7.0, "2026-05": 6.9, "2026-06": 6.8}
+
+site_settings:
+  US: {ad_cost_source: transaction}
+
+deliverable:
+  purchase_label: "汇总进货成本（汇总不出来可暂不填写）"
+  extras:
+    - {key: worldfirst_fee, label: "万里汇手续费提现(元)"}
+    - {key: creditcard_fee, label: "亚马逊信用卡扣费(非广告)(元)"}
+    - {key: vat, label: "VAT申报(人民币)", only_if_show_vat: true}
+  template_path: "测试数据/网店收入数据模板.xlsx"
+
+domestic_rules:
+  payroll_note: "工资按应发/应承担口径确认（应计），银行实付只用于核对未付部分。"
+  payroll_accrual:
+    months: ["2026-04", "2026-05", "2026-06"]
+    employees:
+      - {name: 员工甲, monthly_salary: 8000.00, monthly_social_security: 500.00, monthly_individual_income_tax: 50.00}
+  categories:
+    进货成本: [塑料]
+    物流成本: [物流]
+    工资: [员工甲]
+    人工及运营费用: [记账]
+  special_remarks: []
+
+manual_costs:
+  purchase_logistics_invoices:
+    note: "采购/物流成本按当季度开票日期的发票价税合计确认。"
+    invoices:
+      - {invoice_date: "2026-04-15", category: 采购产品, vendor: "塑料示例制品厂", amount_tax_included: 3500.00, invoice_no: "DEMO-INV-001"}
+      - {invoice_date: "2026-06-10", category: 货代物流, vendor: "示例物流公司", amount_tax_included: 1200.00, invoice_no: "DEMO-INV-002"}
+
+privacy:
+  sensitive_tokens:
+    示例贸易有限公司: 示例公司
+    DemoStore: DemoStore

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026年Q2美国站财务汇总表</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+        font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+        background: #f5f7fa;
+        color: #333;
+        line-height: 1.6;
+        padding: 30px;
+    }
+    .page-title { text-align:center; font-size:22px; font-weight:700; color:#1a1a2e; margin-bottom:6px; }
+    .page-sub { text-align:center; font-size:13px; color:#888; margin-bottom:24px; }
+
+    .main-table-wrap {
+        background:#fff; border:1px solid #d0d5dd; border-radius:6px;
+        overflow-x:auto; box-shadow:0 1px 4px rgba(0,0,0,0.06); margin-bottom:32px;
+    }
+    .main-table-wrap h3 { padding:12px 16px; background:#eef2f7; border-bottom:1px solid #d0d5dd; font-size:14px; color:#1a1a2e; }
+    .main-table { width:100%; border-collapse:collapse; font-size:12.5px; white-space:nowrap; }
+    .main-table thead th {
+        background:#f0f4f8; color:#555; font-weight:600; font-size:11.5px;
+        padding:10px 12px; text-align:center; border:1px solid #d0d5dd; line-height:1.4;
+    }
+    .main-table thead th.sub { background:#f7f9fc; font-weight:500; color:#777; font-size:10.5px; }
+    .main-table tbody td {
+        padding:8px 12px; border:1px solid #d0d5dd; text-align:right;
+    }
+    .main-table tbody td:nth-child(1) { text-align:center; }
+    .main-table tbody td:nth-child(2), .main-table tbody td:nth-child(3),
+    .main-table tbody td:nth-child(4) { text-align:left; }
+    .main-table tbody tr:hover { background:#fafbfd; }
+    .main-table .total-row td { font-weight:700; background:#f0f4f8; border-top:2px solid #3b82f6; }
+    .hint { color:#999; font-size:10px; }
+    .num { font-family:"Consolas","SF Mono",monospace; }
+    .green { color:#16a34a; } .red { color:#dc2626; } .blue { color:#2563eb; }
+
+    .verify-box {
+        background:#fffbeb; border:1px solid #f59e0b; border-radius:8px;
+        padding:16px 20px; margin-bottom:24px;
+    }
+    .verify-box h4 { color:#92400e; font-size:13px; margin-bottom:8px; }
+    .verify-box table { font-size:12px; }
+    .verify-box td { padding:3px 12px; }
+    .verify-ok { color:#16a34a; font-weight:600; }
+
+    .rate-section-title {
+        font-size:16px; font-weight:700; color:#1a1a2e; margin:32px 0 8px;
+        padding-left:12px; border-left:4px solid #f59e0b;
+    }
+    .rate-section-desc { font-size:12px; color:#888; margin-bottom:16px; }
+    .rate-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px; }
+    @media (max-width:900px) { .rate-grid { grid-template-columns:1fr; } }
+    .rate-card { background:#fff; border:1px solid #d0d5dd; border-radius:6px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,0.04); }
+    .rate-card h4 { padding:8px 14px; background:#fef3c7; border-bottom:1px solid #d0d5dd; font-size:12.5px; color:#92400e; }
+    .rate-tbl { width:100%; border-collapse:collapse; font-size:11.5px; }
+    .rate-tbl th { background:#fafbfc; padding:6px 10px; font-size:10.5px; color:#666; border-bottom:1px solid #e5e7eb; text-align:center; }
+    .rate-tbl td { padding:5px 10px; text-align:center; border-bottom:1px solid #f0f0f0; font-family:"Consolas",monospace; }
+    .rate-tbl tr:hover { background:#fef9ee; }
+    .weekend-row { color:#9ca3af; font-style:italic; }
+    .weekend-badge { display:inline-block; font-size:9px; color:#f59e0b; background:#fef3c7; border-radius:3px; padding:0 4px; margin-left:4px; font-style:normal; }
+    .rate-avg { padding:8px 14px; background:#ecfdf5; border-top:2px solid #16a34a; font-size:12px; font-weight:600; text-align:center; color:#16a34a; }
+    .footer { text-align:center; margin-top:32px; font-size:11px; color:#aaa; }
+</style>
+</head>
+<body>
+
+<div class="page-title">2026年Q2美国站财务汇总表</div>
+<div class="page-sub">统计周期: 2026年4月1日 - 2026年6月30日 &nbsp;|&nbsp; 生成时间: 2026-12-20 16:10</div>
+
+
+<!-- ====== 主表格 ====== -->
+<div class="main-table-wrap">
+<h3>2026年Q2美国站财务汇总表</h3>
+<table class="main-table">
+    <thead>
+        <tr>
+            <th rowspan="2" style="width:40px;">序号</th>
+            <th rowspan="2" style="width:90px;">平台</th>
+            <th rowspan="2" style="width:80px;">店铺</th>
+            <th rowspan="2" style="width:120px;">绑定的执照名称</th>
+            <th>4月（人民币）</th>
+            <th>5月（人民币）</th>
+            <th>6月（人民币）</th>
+            <th rowspan="2">4-6月总<br>收入</th>
+            <th rowspan="2">4-6月汇总进货成<br>本<span class="hint">（注意不出来<br>可暂时不填写）</span></th>
+            <th rowspan="2">平台广告发票<br>4-6月累计<br>（人民币）<span class="hint">（没有<br>可暂时不填写）</span></th>
+            <th rowspan="2">后台平台费用支出<br>[佣金物流<br>佣金费用]（人民币）<span class="hint"><br>（没有可暂时不填写）</span></th>
+            <th rowspan="2">4-6月人工汇<br>总<span class="hint">（需要提供<br>工资表申报）</span></th>
+            <th rowspan="2" style="width:100px;">利润</th>
+        </tr>
+        <tr>
+            <th class="sub">净销售金额</th>
+            <th class="sub">净销售金额</th>
+            <th class="sub">净销售金额</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>亚马逊(美国站)</td>
+            <td>DemoStore</td>
+            <td></td>
+            <td class="num">56,000.00</td>
+            <td class="num">65,550.00</td>
+            <td class="num">47,600.00</td>
+            <td class="num blue">169,150.00</td>
+            <td class="hint" style="text-align:center;"></td>
+            <td class="num red">26,230.00</td>
+            <td class="num red">32,726.00</td>
+            <td class="hint" style="text-align:center;"></td>
+            <td class="num green">110,194.00</td>
+        </tr>
+        <tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr class="total-row">
+            <td>0</td><td></td>
+            <td colspan="2" style="text-align:center; font-weight:700;">合计</td>
+            <td class="num">56,000.00</td>
+            <td class="num">65,550.00</td>
+            <td class="num">47,600.00</td>
+            <td class="num blue">169,150.00</td>
+            <td class="num">0</td>
+            <td class="num">26,230.00</td>
+            <td class="num">32,726.00</td>
+            <td class="num">0</td>
+            <td class="num green">110,194.00</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+<!-- ====== USD 明细 ====== -->
+<div class="main-table-wrap">
+<h3>美国站 Q2 月度明细（Amazon Summary 口径 · USD 原始值 + RMB 换算）</h3>
+<table class="main-table">
+    <thead><tr>
+        <th>月份</th>
+        <th>Income<br>(净销售·USD)</th>
+        <th>Expenses<br>(总费用·USD)</th>
+        <th>其中:广告费<br>(USD)</th>
+        <th>平台费=|Expenses|-广告<br>(USD)</th>
+        <th>Transfers 万里汇<br>(USD)</th>
+        <th>月均汇率<br>(美元/人民币)</th>
+        <th>净销售额<br>(RMB)</th>
+        <th>广告费<br>(RMB)</th>
+        <th>平台费<br>(RMB)</th>
+        <th>万里汇到账<br>(RMB)</th>
+    </tr></thead>
+    <tbody>
+        <tr>
+            <td style="text-align:left; font-weight:600;">4月</td>
+            <td class="num">$8,000.00</td>
+            <td class="num red">-$2,780.00</td>
+            <td class="num">$1,200.00</td>
+            <td class="num">$1,580.00</td>
+            <td class="num blue">$5,500.00</td>
+            <td class="num">7.0000</td>
+            <td class="num">&yen;56,000.00</td>
+            <td class="num red">&yen;8,400.00</td>
+            <td class="num red">&yen;11,060.00</td>
+            <td class="num blue">&yen;38,500.00</td>
+        </tr>
+        <tr>
+            <td style="text-align:left; font-weight:600;">5月</td>
+            <td class="num">$9,500.00</td>
+            <td class="num red">-$3,280.00</td>
+            <td class="num">$1,500.00</td>
+            <td class="num">$1,780.00</td>
+            <td class="num blue">$6,800.00</td>
+            <td class="num">6.9000</td>
+            <td class="num">&yen;65,550.00</td>
+            <td class="num red">&yen;10,350.00</td>
+            <td class="num red">&yen;12,282.00</td>
+            <td class="num blue">&yen;46,920.00</td>
+        </tr>
+        <tr>
+            <td style="text-align:left; font-weight:600;">6月</td>
+            <td class="num">$7,000.00</td>
+            <td class="num red">-$2,480.00</td>
+            <td class="num">$1,100.00</td>
+            <td class="num">$1,380.00</td>
+            <td class="num blue">$5,000.00</td>
+            <td class="num">6.8000</td>
+            <td class="num">&yen;47,600.00</td>
+            <td class="num red">&yen;7,480.00</td>
+            <td class="num red">&yen;9,384.00</td>
+            <td class="num blue">&yen;34,000.00</td>
+        </tr>
+        <tr class="total-row">
+            <td style="text-align:left;">Q2合计</td>
+            <td class="num">$24,500.00</td>
+            <td class="num red">-$8,540.00</td>
+            <td class="num">$3,800.00</td>
+            <td class="num">$4,740.00</td>
+            <td class="num blue">$17,300.00</td>
+            <td class="num">-</td>
+            <td class="num blue">&yen;169,150.00</td>
+            <td class="num red">&yen;26,230.00</td>
+            <td class="num red">&yen;32,726.00</td>
+            <td class="num blue">&yen;119,420.00</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+<!-- ====== 汇率中间价 ====== -->
+<div class="rate-section-title">人民币汇率中间价（美元/人民币 USD/CNY）</div>
+<div class="rate-section-desc">数据来源: 中国外汇交易中心(CFETS) &nbsp;|&nbsp; 周末及节假日等非公布日已用前一公布日数据补齐（标注<span class="weekend-badge">补</span>）</div>
+<div class="rate-grid">
+    <div class="rate-card">
+        <h4>2026年4月 美元/人民币中间价</h4>
+        <table class="rate-tbl">
+            <thead><tr><th>日期</th><th>星期</th><th>中间价</th></tr></thead>
+            <tbody><tr><td>2026-04-01</td><td>周三</td><td>7.0000</td></tr><tr><td>2026-04-02</td><td>周四</td><td>7.0000</td></tr><tr><td>2026-04-03</td><td>周五</td><td>7.0000</td></tr><tr><td>2026-04-04</td><td>周六</td><td>7.0000</td></tr><tr><td>2026-04-05</td><td>周日</td><td>7.0000</td></tr><tr><td>2026-04-06</td><td>周一</td><td>7.0000</td></tr><tr><td>2026-04-07</td><td>周二</td><td>7.0000</td></tr><tr><td>2026-04-08</td><td>周三</td><td>7.0000</td></tr><tr><td>2026-04-09</td><td>周四</td><td>7.0000</td></tr><tr><td>2026-04-10</td><td>周五</td><td>7.0000</td></tr><tr><td>2026-04-11</td><td>周六</td><td>7.0000</td></tr><tr><td>2026-04-12</td><td>周日</td><td>7.0000</td></tr><tr><td>2026-04-13</td><td>周一</td><td>7.0000</td></tr><tr><td>2026-04-14</td><td>周二</td><td>7.0000</td></tr><tr><td>2026-04-15</td><td>周三</td><td>7.0000</td></tr><tr><td>2026-04-16</td><td>周四</td><td>7.0000</td></tr><tr><td>2026-04-17</td><td>周五</td><td>7.0000</td></tr><tr><td>2026-04-18</td><td>周六</td><td>7.0000</td></tr><tr><td>2026-04-19</td><td>周日</td><td>7.0000</td></tr><tr><td>2026-04-20</td><td>周一</td><td>7.0000</td></tr><tr><td>2026-04-21</td><td>周二</td><td>7.0000</td></tr><tr><td>2026-04-22</td><td>周三</td><td>7.0000</td></tr><tr><td>2026-04-23</td><td>周四</td><td>7.0000</td></tr><tr><td>2026-04-24</td><td>周五</td><td>7.0000</td></tr><tr><td>2026-04-25</td><td>周六</td><td>7.0000</td></tr><tr><td>2026-04-26</td><td>周日</td><td>7.0000</td></tr><tr><td>2026-04-27</td><td>周一</td><td>7.0000</td></tr><tr><td>2026-04-28</td><td>周二</td><td>7.0000</td></tr><tr><td>2026-04-29</td><td>周三</td><td>7.0000</td></tr><tr><td>2026-04-30</td><td>周四</td><td>7.0000</td></tr>
+            </tbody>
+        </table>
+        <div class="rate-avg">月度平均: 7.0000</div>
+    </div>
+    <div class="rate-card">
+        <h4>2026年5月 美元/人民币中间价</h4>
+        <table class="rate-tbl">
+            <thead><tr><th>日期</th><th>星期</th><th>中间价</th></tr></thead>
+            <tbody><tr><td>2026-05-01</td><td>周五</td><td>6.9000</td></tr><tr><td>2026-05-02</td><td>周六</td><td>6.9000</td></tr><tr><td>2026-05-03</td><td>周日</td><td>6.9000</td></tr><tr><td>2026-05-04</td><td>周一</td><td>6.9000</td></tr><tr><td>2026-05-05</td><td>周二</td><td>6.9000</td></tr><tr><td>2026-05-06</td><td>周三</td><td>6.9000</td></tr><tr><td>2026-05-07</td><td>周四</td><td>6.9000</td></tr><tr><td>2026-05-08</td><td>周五</td><td>6.9000</td></tr><tr><td>2026-05-09</td><td>周六</td><td>6.9000</td></tr><tr><td>2026-05-10</td><td>周日</td><td>6.9000</td></tr><tr><td>2026-05-11</td><td>周一</td><td>6.9000</td></tr><tr><td>2026-05-12</td><td>周二</td><td>6.9000</td></tr><tr><td>2026-05-13</td><td>周三</td><td>6.9000</td></tr><tr><td>2026-05-14</td><td>周四</td><td>6.9000</td></tr><tr><td>2026-05-15</td><td>周五</td><td>6.9000</td></tr><tr><td>2026-05-16</td><td>周六</td><td>6.9000</td></tr><tr><td>2026-05-17</td><td>周日</td><td>6.9000</td></tr><tr><td>2026-05-18</td><td>周一</td><td>6.9000</td></tr><tr><td>2026-05-19</td><td>周二</td><td>6.9000</td></tr><tr><td>2026-05-20</td><td>周三</td><td>6.9000</td></tr><tr><td>2026-05-21</td><td>周四</td><td>6.9000</td></tr><tr><td>2026-05-22</td><td>周五</td><td>6.9000</td></tr><tr><td>2026-05-23</td><td>周六</td><td>6.9000</td></tr><tr><td>2026-05-24</td><td>周日</td><td>6.9000</td></tr><tr><td>2026-05-25</td><td>周一</td><td>6.9000</td></tr><tr><td>2026-05-26</td><td>周二</td><td>6.9000</td></tr><tr><td>2026-05-27</td><td>周三</td><td>6.9000</td></tr><tr><td>2026-05-28</td><td>周四</td><td>6.9000</td></tr><tr><td>2026-05-29</td><td>周五</td><td>6.9000</td></tr><tr><td>2026-05-30</td><td>周六</td><td>6.9000</td></tr><tr><td>2026-05-31</td><td>周日</td><td>6.9000</td></tr>
+            </tbody>
+        </table>
+        <div class="rate-avg">月度平均: 6.9000</div>
+    </div>
+    <div class="rate-card">
+        <h4>2026年6月 美元/人民币中间价</h4>
+        <table class="rate-tbl">
+            <thead><tr><th>日期</th><th>星期</th><th>中间价</th></tr></thead>
+            <tbody><tr><td>2026-06-01</td><td>周一</td><td>6.8000</td></tr><tr><td>2026-06-02</td><td>周二</td><td>6.8000</td></tr><tr><td>2026-06-03</td><td>周三</td><td>6.8000</td></tr><tr><td>2026-06-04</td><td>周四</td><td>6.8000</td></tr><tr><td>2026-06-05</td><td>周五</td><td>6.8000</td></tr><tr><td>2026-06-06</td><td>周六</td><td>6.8000</td></tr><tr><td>2026-06-07</td><td>周日</td><td>6.8000</td></tr><tr><td>2026-06-08</td><td>周一</td><td>6.8000</td></tr><tr><td>2026-06-09</td><td>周二</td><td>6.8000</td></tr><tr><td>2026-06-10</td><td>周三</td><td>6.8000</td></tr><tr><td>2026-06-11</td><td>周四</td><td>6.8000</td></tr><tr><td>2026-06-12</td><td>周五</td><td>6.8000</td></tr><tr><td>2026-06-13</td><td>周六</td><td>6.8000</td></tr><tr><td>2026-06-14</td><td>周日</td><td>6.8000</td></tr><tr><td>2026-06-15</td><td>周一</td><td>6.8000</td></tr><tr><td>2026-06-16</td><td>周二</td><td>6.8000</td></tr><tr><td>2026-06-17</td><td>周三</td><td>6.8000</td></tr><tr><td>2026-06-18</td><td>周四</td><td>6.8000</td></tr><tr><td>2026-06-19</td><td>周五</td><td>6.8000</td></tr><tr><td>2026-06-20</td><td>周六</td><td>6.8000</td></tr><tr><td>2026-06-21</td><td>周日</td><td>6.8000</td></tr><tr><td>2026-06-22</td><td>周一</td><td>6.8000</td></tr><tr><td>2026-06-23</td><td>周二</td><td>6.8000</td></tr><tr><td>2026-06-24</td><td>周三</td><td>6.8000</td></tr><tr><td>2026-06-25</td><td>周四</td><td>6.8000</td></tr><tr><td>2026-06-26</td><td>周五</td><td>6.8000</td></tr><tr><td>2026-06-27</td><td>周六</td><td>6.8000</td></tr><tr><td>2026-06-28</td><td>周日</td><td>6.8000</td></tr><tr><td>2026-06-29</td><td>周一</td><td>6.8000</td></tr><tr><td>2026-06-30</td><td>周二</td><td>6.8000</td></tr>
+            </tbody>
+        </table>
+        <div class="rate-avg">月度平均: 6.8000</div>
+    </div>
+</div>
+
+<div style="margin:24px 0; padding:16px 20px; background:#f0f7ff; border:1px solid #3b82f6; border-radius:8px;">
+    <h4 style="color:#1e40af; font-size:13px; margin-bottom:8px;">字段说明</h4>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; color:#555; font-size:12px;">
+        <div><b>净销售金额</b> = Amazon Summary "Income"（产品销售+运费+退款+促销折扣净额）</div>
+        <div><b>平台广告发票</b> = 交易明细 Expenses 中拆出的广告扣款（Amazon Cost of Advertising）</div>
+        <div><b>后台平台费用</b> = 交易明细 Expenses 减去广告费后的佣金、FBA、仓储、其他交易费</div>
+        <div><b>Transfers/万里汇</b> = 当月实际划转至万里汇(WorldFirst)的金额</div>
+        <div><b>利润</b> = 总收入(RMB) - 广告费(RMB) - 平台费用(RMB)</div>
+        <div><b>汇率</b> = CFETS 人民币汇率中间价月度平均值</div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>本表数据基于 Amazon Seller Central 交易明细自动汇总生成。</p>
+    <p>汇率来源: 中国外汇交易中心(CFETS) | 2026-12-20 16:10</p>
+</div>
+</body></html>

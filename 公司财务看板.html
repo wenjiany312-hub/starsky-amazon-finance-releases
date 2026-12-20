@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 公司财务看板</title>
+<style>
+:root{--bg:#f5f6fa;--line:#e2e8f0;--muted:#64748b;--accent:#4f46e5}
+*{box-sizing:border-box}body{font-family:'Segoe UI','Microsoft YaHei',system-ui,sans-serif;background:var(--bg);color:#1e293b;margin:0;padding:32px 20px}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px}.muted{color:var(--muted)}.small{font-size:12px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.hero .cards{display:flex;gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;min-width:150px}
+.card span{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.card b{font-size:20px}
+.pos{color:#166534}.neg{color:#dc2626}
+section.company{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;margin:18px 0}
+.company-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.company-head h2{margin:0 0 4px;font-size:19px}.company-head p{margin:0}
+.annual-cards{display:flex;gap:10px;flex-wrap:wrap}
+.annual-cards.wide .card{min-width:170px}
+.formula-banner{background:#eef2ff;border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;font-size:13px;color:#3730a3;margin:10px 0 16px}
+h3{font-size:15px;margin:16px 0 8px}
+.chart{background:#fbfdff;border:1px solid var(--line);border-radius:8px;padding:14px}
+.bar-row{display:flex;align-items:center;gap:12px;margin:7px 0}
+.bar-label{width:70px;font-size:13px;font-weight:600;flex-shrink:0}
+.bars{flex:1;display:flex;flex-direction:column;gap:3px}
+.bar-track{display:flex;align-items:center;gap:8px}
+.bar{height:13px;border-radius:3px;min-width:2px}.bar.income{background:#6366f1}.bar.pos{background:#22c55e}.bar.neg{background:#ef4444}
+.bar-val{font-size:11.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.legend{margin-top:8px;font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px}
+.dot.income{background:#6366f1}.dot.profit{background:#22c55e}
+.quarter-card{border:1px solid var(--line);border-radius:8px;padding:14px;margin:10px 0;background:#fff}
+.quarter-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.pill{display:inline-flex;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+.ok-pill{background:#dcfce7;color:#166534}.warn-pill{background:#fef3c7;color:#92400e}.muted-pill{background:#f1f5f9;color:#64748b}
+.current-tag{background:#4f46e5;color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+.cost-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.cost-item{background:#f8fafc;border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.cost-item span{display:block;color:var(--muted);font-size:11.5px;margin-bottom:3px}.cost-item b{font-size:15px}
+.formula{color:#475569;font-size:12.5px;margin:6px 0;background:#f8fafc;border-radius:6px;padding:8px 10px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left}th{background:#f8fafc;color:#475569}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.warn{background:#fffbeb;border-left:4px solid #f59e0b;padding:10px 14px;border-radius:6px;margin:10px 0;font-size:13px}
+footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7}
+</style></head><body><div class="wrap">
+<div class="hero">
+  <div>
+    <h1>2026 公司财务看板</h1>
+    <p class="muted">生成时间：2026-12-20 16:11 · 数据全部来自脚本确定性产出，口径公式随每个数字标注</p>
+  </div>
+  <div class="cards">
+    <div class="card"><span>全公司年度收入</span><b>169,150.00</b></div>
+    <div class="card"><span>全公司年度净利润</span><b class="pos">79,740.40</b></div>
+    <div class="card"><span>净利率</span><b>47.1%</b></div>
+  </div>
+</div>
+
+    <section class="company">
+      <div class="company-head">
+        <div>
+          <h2>示例贸易有限公司 <span class="muted">（DemoStore · 示例演示（虚构数据） · 站点：美国站）</span></h2>
+          <p class="muted">当前结账期：2026年Q2</p>
+        </div>
+        <div class="annual-cards">
+          <div class="card"><span>2026 年度收入</span><b>169,150.00</b></div>
+          <div class="card"><span>2026 年度净利润</span><b class="pos">79,740.40</b></div>
+          <div class="card"><span>净利率</span><b>47.1%</b></div>
+        </div>
+      </div>
+      <div class="formula-banner">净利润口径：净利润 = 收入 − 采购/物流 − 广告 − 平台费 − 人工 − 万里汇手续费提现(元) − 亚马逊信用卡扣费(非广告)(元)</div>
+      <h3>季度趋势（收入 / 净利润）</h3>
+      <div class="chart">
+        <div class="bar-row">
+          <div class="bar-label">2026年Q2</div>
+          <div class="bars">
+            <div class="bar-track"><div class="bar income" style="width:100.0%"></div><span class="bar-val">169,150.00</span></div>
+            <div class="bar-track"><div class="bar pos" style="width:47.1%"></div><span class="bar-val">79,740.40</span></div>
+          </div>
+        </div>
+        <div class="legend"><span class="dot income"></span>收入 <span class="dot profit"></span>净利润</div>
+      </div>
+      
+                <div class="quarter-card">
+                  <div class="quarter-head"><b>2026Q1</b> <span class="pill muted-pill">未开始</span>
+                  </div>
+                </div>
+            <div class="quarter-card">
+              <div class="quarter-head"><b>2026年Q2</b>
+                <span class="pill ok-pill">169,150.00 收入 · 79,740.40 净利</span>
+                <span class="current-tag">当前结账期</span></div>
+              <div class="cost-grid"><div class='cost-item'><span>采购/物流</span><b>4,700.00</b></div><div class='cost-item'><span>广告</span><b>26,230.00</b></div><div class='cost-item'><span>平台费</span><b>32,726.00</b></div><div class='cost-item'><span>人工</span><b>25,650.00</b></div><div class='cost-item'><span>万里汇手续费提现(元)</span><b>103.60</b></div><div class='cost-item'><span>亚马逊信用卡扣费(非广告)(元)</span><b>0.00</b></div></div>
+              <p class="formula">净利润 = 收入 − 采购/物流 − 广告 − 平台费 − 人工 − 万里汇手续费提现(元) − 亚马逊信用卡扣费(非广告)(元)</p>
+              <table><thead><tr><th>站点</th><th>收入</th><th>广告费</th><th>平台费</th><th>站点利润</th></tr></thead>
+              <tbody><tr><td>亚马逊(美国站)</td><td class='num'>169,150.00</td><td class='num'>26,230.00</td><td class='num'>32,726.00</td><td class='num pos'>79,740.40</td></tr></tbody></table>
+              <p class="muted small">数据来源：01-店铺财务汇总-示例演示\生成报表\2026Q2\2026年Q2网店收入数据_终版.source.json · 生成时间 2026-12-20 16:11</p>
+            </div>
+                <div class="quarter-card">
+                  <div class="quarter-head"><b>2026Q3</b> <span class="pill muted-pill">未开始</span>
+                  </div>
+                </div>
+                <div class="quarter-card">
+                  <div class="quarter-head"><b>2026Q4</b> <span class="pill muted-pill">未开始</span>
+                  </div>
+                </div>
+      
+      <h3>国内银行流水分类（最新已结算季度 · 原始单据口径）</h3>
+      <div class="cost-grid"><div class='cost-item'><span>工资</span><b>8,000.00</b></div><div class='cost-item'><span>进货成本</span><b>7,000.00</b></div><div class='cost-item'><span>物流成本</span><b>1,500.00</b></div><div class='cost-item'><span>人工及运营费用</span><b>600.00</b></div></div>
+      <p class="muted small">口径：对公银行流水按 config domestic_rules 关键词分类的实际付款合计；采购/物流成本以当季发票为准，此处仅核对付款。</p>
+    </section>
+<footer>刷新方式：各公司目录跑 <code>python 工具脚本/generate_all.py</code> → 本项目根跑 <code>python 公司财务看板.py</code>。<br>
+利润为外包财务交付口径（含公共成本分摊）；站点利润只含站点直接收支，公共成本未拆分到单站点。</footer>
+</div></body></html>

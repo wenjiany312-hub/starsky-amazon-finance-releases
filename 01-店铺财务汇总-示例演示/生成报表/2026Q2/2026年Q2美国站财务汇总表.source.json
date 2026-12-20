@@ -1,0 +1,50 @@
+{
+  "site": "US",
+  "site_name": "美国站",
+  "store": "DemoStore",
+  "period_label": "2026年Q2",
+  "currency": "USD",
+  "months": [
+    "4",
+    "5",
+    "6"
+  ],
+  "monthly": {
+    "4": {
+      "income": 8000.0,
+      "expenses": -2780.0,
+      "ad_cost": 1200.0,
+      "platform_fee": 1580.0,
+      "transfers": 5500.0,
+      "rate": 7.0
+    },
+    "5": {
+      "income": 9500.0,
+      "expenses": -3280.0,
+      "ad_cost": 1500.0,
+      "platform_fee": 1780.0,
+      "transfers": 6800.0,
+      "rate": 6.9
+    },
+    "6": {
+      "income": 7000.0,
+      "expenses": -2480.0,
+      "ad_cost": 1100.0,
+      "platform_fee": 1380.0,
+      "transfers": 5000.0,
+      "rate": 6.8
+    }
+  },
+  "income_rmb": {
+    "1月": 56000.0,
+    "2月": 65550.0,
+    "3月": 47600.0,
+    "total": 169150.0
+  },
+  "ad_fee_rmb": 26230.0,
+  "platform_fee_rmb": 32726.0,
+  "transfers_rmb": 119420.0,
+  "profit_rmb": 110194.0,
+  "ad_cost_source": "transaction",
+  "generated_at": "2026-12-20 16:10"
+}
