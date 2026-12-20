@@ -78,16 +78,10 @@ def _read_recorded_port() -> int | None:
 
 
 def resolve_active_or_free_port() -> tuple[int, bool]:
-    """优先复用已存活财务服务端口，否则从候选端口中挑选第一个空闲端口。"""
+    """只复用本安装目录记录的服务，避免串到另一份安装包的旧进程。"""
     recorded = _read_recorded_port()
     if recorded is not None and is_server_alive(recorded):
         return recorded, True
-
-    for port in CANDIDATE_PORTS:
-        if is_server_alive(port):
-            PORT_FILE.parent.mkdir(parents=True, exist_ok=True)
-            PORT_FILE.write_text(str(port), encoding="utf-8")
-            return port, True
 
     for port in CANDIDATE_PORTS:
         if is_port_free(port):
