@@ -1,6 +1,7 @@
 #!/bin/bash
 set -u
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+INSTALL_ROOT="$HOME/Applications/星空亚马逊财务系统"
 APP_ROOT=""
 SEARCH_DIR="$SCRIPT_DIR"
 for _ in 1 2 3 4 5; do
@@ -11,27 +12,23 @@ for _ in 1 2 3 4 5; do
   SEARCH_DIR="$(dirname "$SEARCH_DIR")"
 done
 
+if [ -z "$APP_ROOT" ] && [ -f "$INSTALL_ROOT/启动财务系统.command" ]; then
+  APP_ROOT="$INSTALL_ROOT"
+fi
+
 if [ -z "$APP_ROOT" ]; then
   /usr/bin/osascript -e 'display dialog "启动文件不完整，请重新下载最新版安装包。" buttons {"好"} with title "星空亚马逊财务系统"'
   exit 1
 fi
-
-INSTALL_ROOT="$HOME/Applications/星空亚马逊财务系统"
 
 if [ "$APP_ROOT" != "$INSTALL_ROOT" ]; then
   mkdir -p "$HOME/Applications"
   /usr/bin/ditto "$APP_ROOT" "$INSTALL_ROOT"
   xattr -dr com.apple.quarantine "$INSTALL_ROOT" >/dev/null 2>&1 || true
   INSTALLED_APP="$INSTALL_ROOT/启动财务系统.app"
-  /usr/bin/osascript <<EOF
-tell application "Finder"
-  set desktopFolder to path to desktop folder
-  try
-    delete (every alias file of desktopFolder whose name is "星空亚马逊财务系统")
-  end try
-  make new alias file at desktopFolder to POSIX file "$INSTALLED_APP" with properties {name:"星空亚马逊财务系统"}
-end tell
-EOF
+  DESKTOP_APP="$HOME/Desktop/星空亚马逊财务系统.app"
+  rm -f "$HOME/Desktop/星空亚马逊财务系统" "$HOME/Desktop/星空亚马逊财务系统.alias" "$DESKTOP_APP"
+  ln -s "$INSTALLED_APP" "$DESKTOP_APP"
   /usr/bin/open "$INSTALLED_APP"
   exit 0
 fi
