@@ -105,6 +105,26 @@ def _preferred_python() -> str:
     return str(exe)
 
 
+def ensure_runtime_dependencies() -> None:
+    """首次在新电脑启动时自动补齐缺失的核心 Python 依赖包（优先清华镜像，失败回退官方源）。"""
+    py = _preferred_python()
+    probe = subprocess.run(
+        [py, "-c", "import fastapi, uvicorn, pandas, openpyxl, pdfplumber, yaml, cryptography, multipart"],
+        capture_output=True,
+    )
+    if probe.returncode == 0:
+        return
+    req_file = SERVER_DIR / "requirements.txt"
+    if not req_file.is_file():
+        return
+    print("[INIT] 检测到首次运行缺少部分运行库，正在为您自动安装依赖（约 30 秒）...")
+    r = subprocess.run(
+        [py, "-m", "pip", "install", "-r", str(req_file), "-i", "https://pypi.tuna.tsinghua.edu.cn/simple"],
+    )
+    if r.returncode != 0:
+        subprocess.run([py, "-m", "pip", "install", "-r", str(req_file)], check=True)
+
+
 def start_server_background(port: int) -> None:
     """在后台启动 uvicorn 服务进程，不弹出额外控制台窗口。"""
     LOG_DIR.mkdir(parents=True, exist_ok=True)
@@ -216,6 +236,7 @@ def main(argv: list[str] | None = None) -> None:
 
     port, already_running = resolve_active_or_free_port()
     if not already_running:
+        ensure_runtime_dependencies()
         start_server_background(port)
         if not wait_until_ready(port):
             raise SystemExit(f"[ERROR] 本地财务服务启动超时，请查看 {LOG_DIR / 'uvicorn_stdout.log'}")
