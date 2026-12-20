@@ -80,6 +80,7 @@ from app.service.ops_service import (
 )
 from app.service.tax_and_system_service import (
     add_custom_tax_portal,
+    apply_github_update,
     check_github_update,
     get_edition_mode,
     get_system_license_and_version,
@@ -526,6 +527,17 @@ def system_update_check(req: UpdateCheckRequest) -> ApiResponse:
     """检测 GitHub Release 更新状态并保存更新仓库配置。"""
     res = check_github_update(req.repo)
     return ApiResponse(ok=True, message=str(res.get("message") or "更新检查完成"), data=res)
+
+
+@router.post("/system/apply-update", response_model=ApiResponse)
+def system_apply_update(req: UpdateCheckRequest) -> ApiResponse:
+    """一键从 GitHub Release 下载并无损更新程序引擎与前端（100% 跳过保留所有公司财务账套与授权记录）。"""
+    try:
+        res = apply_github_update(req.repo)
+        return ApiResponse(ok=True, message=str(res.get("message") or "无损升级完成"), data=res)
+    except Exception as exc:
+        LOGGER.warning("在线无损更新失败: %s", exc)
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @router.post("/settlement/run", response_model=ApiResponse)

@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "generated_at": "2026-12-20 17:35",
+  "generated_at": "2026-12-20 18:49",
   "quarters": [
     {
       "code": "Q1",
@@ -39,7 +39,7 @@
       "period_label": "2026年Q2",
       "status": "READY",
       "source_kind": "当前目录",
-      "report_dir": "E:\\项目开发\\亚马逊1人公司财务系统\\发布\\amazon-finance-toolkit-v2.0.0\\01-店铺财务汇总-示例演示\\生成报表\\2026Q2",
+      "report_dir": "E:\\项目开发\\亚马逊1人公司财务系统\\发布\\amazon-finance-toolkit-v2.0.1\\01-店铺财务汇总-示例演示\\生成报表\\2026Q2",
       "income_source": "2026年Q2网店收入数据_终版.source.json",
       "total": {
         "income": 169150.0,

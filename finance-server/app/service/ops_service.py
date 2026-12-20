@@ -953,6 +953,39 @@ _JOBS_LOCK = threading.Lock()
 _SETTLEMENT_JOBS: dict[str, dict[str, Any]] = {}
 
 
+def _ensure_company_exchange_rates_ready(company: CompanyDescriptor) -> str | None:
+    """在执行季度结账前自动检查当季汇率中间价：已有 Excel 未写配置则自动写回，无 Excel 则尝试从中国货币网在线补齐。"""
+    cfg = load_yaml_file(company.path / "config.yaml")
+    period_key = str(cfg.get("period") or company.current_period or "").strip().upper()
+    if not re.fullmatch(r"20\d{2}Q[1-4]", period_key):
+        return None
+
+    rate_dir = company.path / "国内数据" / "汇率资料" / period_key
+    excel_files = (
+        [p for p in rate_dir.iterdir() if p.is_file() and p.suffix.lower() in {".xls", ".xlsx"} and not p.name.startswith("~$")]
+        if rate_dir.exists()
+        else []
+    )
+    monthly_cfg = (cfg.get("rates") or {}).get("monthly") or {}
+    has_missing_monthly = not monthly_cfg or any(
+        v is None
+        for cur_map in monthly_cfg.values()
+        if isinstance(cur_map, dict)
+        for v in cur_map.values()
+    )
+
+    try:
+        if excel_files and has_missing_monthly:
+            sync_company_exchange_rates(company.id, period_key, apply=True)
+            return f"[{company.short_name}] 已自动从汇率 Excel 提取并同步 {period_key} 月均中间价"
+        if not excel_files:
+            fetch_online_exchange_rates(company.id, period_key, apply=True)
+            return f"[{company.short_name}] 检测到缺少 {period_key} 汇率表，已自动从中国货币网拉取官方中间价并留档"
+    except Exception as exc:
+        LOGGER.warning("自动补齐公司 %s (%s) 汇率跳过: %s", company.short_name, period_key, exc)
+    return None
+
+
 def run_settlement_pipeline(company_id: str) -> dict[str, Any]:
     """同步重算指定公司全链季度报表并刷新全公司总看板（向下兼容接口）。"""
     workspace_root = get_workspace_root()
@@ -962,6 +995,9 @@ def run_settlement_pipeline(company_id: str) -> dict[str, Any]:
 
     logs: list[str] = []
     for company in companies:
+        rate_note = _ensure_company_exchange_rates_ready(company)
+        if rate_note:
+            logs.append(rate_note)
         res = subprocess.run(
             [sys.executable, str(company.path / "工具脚本" / "generate_all.py")],
             cwd=str(company.path),
@@ -1023,6 +1059,10 @@ def _execute_async_settlement(job_id: str, companies: list[CompanyDescriptor], w
             _SETTLEMENT_JOBS[job_id]["total_steps"] = total_steps
 
         for company in companies:
+            rate_note = _ensure_company_exchange_rates_ready(company)
+            if rate_note:
+                with _JOBS_LOCK:
+                    _SETTLEMENT_JOBS[job_id]["logs"].append(rate_note)
             script = company.path / "工具脚本" / "generate_all.py"
             proc = subprocess.Popen(
                 [sys.executable, str(script)],

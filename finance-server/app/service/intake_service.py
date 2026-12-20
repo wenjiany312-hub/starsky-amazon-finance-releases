@@ -126,12 +126,27 @@ def _sniff_csv_or_excel(filename: str, content: bytes, default_quarter: str) -> 
         k in upper for k in ("WORLDFIRST", "万里汇", "PINGPONG", "连连", "PAYONEER", "派安盈", "AIRWALLEX", "空中云汇")
     ):
         return ("跨境收款平台流水", "psp", period, site_code)
-    if any(k in upper for k in ("CAMPAIGN", "ADVERTIS", "SPONSORED", "IMPRESSIONS", "CLICKS", "广告")):
-        return ("亚马逊广告费账单", "site_ad", period, site_code)
+    if any(k in header_text for k in ("报关单号", "海关编号", "申报日期", "离境口岸", "境内发货人")) or "报关" in filename:
+        return ("出口报关单证表", "customs_doc", period, site_code)
+    if any(k in header_text for k in ("发票号码", "价税合计", "销方名称", "开票日期", "发票代码")) or (
+        "发票" in filename and "AMAZON" not in upper and "ADVERTIS" not in upper
+    ):
+        combined_cn = f"{filename} {header_text}"
+        if any(k in combined_cn for k in GENERIC_REIMBURSEMENT_TOKENS) and "采购" not in filename and "头程" not in filename:
+            return ("日常报销发票汇总表", "reimbursement_invoice", period, site_code)
+        return ("采购与物流发票汇总表", "purchase_invoice", period, site_code)
+    if (
+        "UNIFIEDTRANSACTION" in upper
+        or ("PRODUCT SALES" in upper and "SELLING FEES" in upper and "FBA FEES" in upper)
+        or ("SETTLEMENT ID" in upper and "ORDER ID" in upper and "PRODUCT SALES" in upper)
+    ):
+        return ("亚马逊站点交易明细表", "site_tx", period, site_code)
     if any(k in upper for k in ("INVENTORY LEDGER", "ENDING WAREHOUSE BALANCE", "库存分类账", "期末仓库余额")):
         return ("亚马逊库存分类账报告", "site_inventory", period, site_code)
     if any(k in upper for k in ("MONTHLY STORAGE", "STORAGE FEE", "月度仓储", "超龄库存")):
         return ("亚马逊月度仓储费", "site_storage", period, site_code)
+    if any(k in upper for k in ("CAMPAIGN", "ADVERTIS", "SPONSORED", "IMPRESSIONS", "CLICKS", "广告")):
+        return ("亚马逊广告费账单", "site_ad", period, site_code)
     if any(k in upper for k in ("SETTLEMENT", "DATE/TIME", "ORDER ID", "PRODUCT SALES", "SELLING FEES", "FBA FEES", "交易")):
         return ("亚马逊站点交易明细表", "site_tx", period, site_code)
 
@@ -232,6 +247,12 @@ def classify_and_store_uploads(
                 psp_new = company.path / "国内数据" / "跨境收款平台" / detected_period
                 wf_legacy = company.path / "国内数据" / "万里汇" / detected_period
                 dest_dir = psp_new if psp_new.exists() or not wf_legacy.exists() else wf_legacy
+            elif kind == "purchase_invoice":
+                dest_dir = company.path / "国内数据" / "采购物流发票" / detected_period
+            elif kind == "reimbursement_invoice":
+                dest_dir = company.path / "国内数据" / "报销费用发票" / detected_period
+            elif kind == "customs_doc":
+                dest_dir = company.path / "国内数据" / "报关出口单证" / detected_period
             elif kind == "site_ad":
                 dest_dir = company.path / "站点数据" / s_folder / "广告费账单" / detected_period
             elif kind == "site_inventory":

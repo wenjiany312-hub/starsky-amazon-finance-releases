@@ -4,12 +4,19 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import logging
 import os
+from pathlib import Path
 import platform
+import re
+import stat
+import subprocess
+import sys
 import urllib.error
 import urllib.request
+import zipfile
 from datetime import date
 from typing import Any
 
@@ -304,6 +311,33 @@ def get_system_license_and_version() -> dict[str, Any]:
     }
 
 
+def _parse_semver(ver: str) -> tuple[int, ...]:
+    nums = [int(x) for x in re.findall(r"\d+", ver or "0.0.0")[:4]]
+    while len(nums) < 3:
+        nums.append(0)
+    return tuple(nums)
+
+
+def _probe_latest_tag_via_web_redirect(clean_repo: str, current_ver: str) -> tuple[str, str] | None:
+    """通过 GitHub Release 网页 302 重定向获取最新版本号（不消耗每小时 60 次公共 REST API 配额）。"""
+    web_url = f"https://github.com/{clean_repo}/releases/latest"
+    req = urllib.request.Request(
+        web_url,
+        headers={"User-Agent": f"StarskyAmazonFinanceSystem/{current_ver}"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            final_url = str(resp.geturl() or "")
+            if "/releases/tag/" in final_url:
+                raw_tag = final_url.rstrip("/").split("/releases/tag/", 1)[1].split("?", 1)[0]
+                clean_tag = raw_tag.lstrip("vV")
+                if clean_tag:
+                    return clean_tag, final_url
+    except Exception as exc:
+        LOGGER.info("网页重定向探测 GitHub 最新版回退至 REST API: %s", exc)
+    return None
+
+
 def check_github_update(repo: str) -> dict[str, Any]:
     """检测指定 GitHub 仓库的最新 Release 版本并记录仓库配置（仅探测元数据，不改动数据文件）。"""
     clean_repo = repo.strip() or str(load_system_settings().get("update_repo") or DEFAULT_UPDATE_REPO)
@@ -331,6 +365,24 @@ def check_github_update(repo: str) -> dict[str, Any]:
         save_system_settings(settings)
         return result
 
+    # 优先走免 API 限流的网页重定向探测，避免公共出口 IP 触发 GitHub REST API HTTP 403
+    redirect_hit = _probe_latest_tag_via_web_redirect(clean_repo, current_ver)
+    if redirect_hit is not None:
+        tag, html_url = redirect_hit
+        has_new = _parse_semver(tag) > _parse_semver(current_ver)
+        result["latest_version"] = tag
+        result["has_update"] = has_new
+        result["status"] = "update_available" if has_new else "up_to_date"
+        result["release_url"] = html_url
+        result["message"] = (
+            f"发现新版本 v{tag}（当前 v{current_ver}）！可点击右侧「一键无损在线升级」自动更新程序与界面（100% 保留全部公司账套与授权）。"
+            if has_new
+            else f"当前已是最新版本 v{current_ver}。"
+        )
+        settings["last_update_check"] = result
+        save_system_settings(settings)
+        return result
+
     api_url = f"https://api.github.com/repos/{clean_repo}/releases/latest"
     req = urllib.request.Request(
         api_url,
@@ -340,16 +392,17 @@ def check_github_update(repo: str) -> dict[str, Any]:
         },
     )
     try:
-        with urllib.request.urlopen(req, timeout=6) as resp:
+        with urllib.request.urlopen(req, timeout=8) as resp:
             payload = json.loads(resp.read().decode("utf-8"))
             tag = str(payload.get("tag_name") or "").lstrip("vV") or current_ver
+            has_new = _parse_semver(tag) > _parse_semver(current_ver)
             result["latest_version"] = tag
-            result["has_update"] = tag != current_ver
-            result["status"] = "update_available" if result["has_update"] else "up_to_date"
+            result["has_update"] = has_new
+            result["status"] = "update_available" if has_new else "up_to_date"
             result["release_url"] = str(payload.get("html_url") or result["release_url"])
             result["message"] = (
-                f"发现新版本 v{tag}，点击发布页链接下载增量升级包即可覆盖程序引擎（账套数据零影响）。"
-                if result["has_update"]
+                f"发现新版本 v{tag}（当前 v{current_ver}）！可点击右侧「一键无损在线升级」自动更新程序与界面（100% 保留全部公司账套与授权）。"
+                if has_new
                 else f"当前已是最新版本 v{current_ver}。"
             )
     except urllib.error.HTTPError as exc:
@@ -358,7 +411,7 @@ def check_github_update(repo: str) -> dict[str, Any]:
             result["message"] = f"仓库 {clean_repo} 尚未发布公开 Release（HTTP 404），发布首个版本后即可在此检测更新。"
         else:
             result["status"] = "network_warn"
-            result["message"] = f"GitHub API 返回 HTTP {exc.code}，请稍后再试。"
+            result["message"] = f"GitHub 更新源暂忙（HTTP {exc.code}），请稍后再试或直接打开 Release 发布页。"
     except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
         result["status"] = "offline"
         result["message"] = f"暂未连上 GitHub 更新源（本地离线也可正常全功能运行财务核算）：{str(exc)[:80]}"
@@ -366,6 +419,111 @@ def check_github_update(repo: str) -> dict[str, Any]:
     settings["last_update_check"] = result
     save_system_settings(settings)
     return result
+
+
+SAFE_UPDATE_PREFIXES = (
+    "AI技能包母本/",
+    "finance-server/app/",
+    "finance-web/dist/",
+    "assets/",
+)
+SAFE_UPDATE_EXACT_FILES = {
+    "VERSION",
+    "README.md",
+    "QUICKSTART.md",
+    "产品介绍.html",
+    "同步母本.py",
+    "公司财务看板.py",
+    "启动财务系统.py",
+    "启动财务系统.pyw",
+    "启动财务系统.bat",
+    "启动财务系统.command",
+    "安装桌面图标.py",
+    "安装桌面图标.bat",
+    "卸载桌面图标.bat",
+    "安装依赖.bat",
+    "finance-server/requirements.txt",
+}
+
+
+def apply_github_update(repo: str = "") -> dict[str, Any]:
+    """从 GitHub Release 下载最新跨平台包并执行白名单无损覆盖升级（严格跳过所有公司账套数据目录与授权记录）。"""
+    check_res = check_github_update(repo)
+    clean_repo = str(check_res["repo"])
+    latest_ver = str(check_res["latest_version"]).lstrip("vV")
+    if not latest_ver:
+        raise ValueError("未能解析到有效的远程版本号")
+
+    zip_url = f"https://github.com/{clean_repo}/releases/download/v{latest_ver}/amazon-finance-toolkit-v{latest_ver}.zip"
+    req = urllib.request.Request(
+        zip_url,
+        headers={"User-Agent": f"StarskyAmazonFinanceUpdater/{_current_app_version()}"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            zip_bytes = resp.read()
+    except Exception as exc:
+        raise RuntimeError(f"下载 v{latest_ver} 升级包失败（请检查网络或点击发布页链接手动下载）：{exc}") from exc
+
+    workspace_root = get_workspace_root()
+    is_source_dev_workspace = (workspace_root / "发布包源码").is_dir() and (workspace_root / "发布构建器.py").is_file()
+    updated_count = 0
+
+    with zipfile.ZipFile(io.BytesIO(zip_bytes), "r") as zf:
+        for member in zf.infolist():
+            if member.is_dir():
+                continue
+            parts = Path(member.filename).parts
+            if len(parts) < 2:
+                continue
+            rel_posix = "/".join(parts[1:])
+            if ".." in Path(rel_posix).parts:
+                continue
+
+            # 严禁触碰任何公司账套目录、运行日志/授权设置与私有目录
+            if re.match(r"^\d{2}-店铺财务汇总-", rel_posix) or rel_posix.startswith("finance-server/logs/"):
+                continue
+
+            allowed = rel_posix in SAFE_UPDATE_EXACT_FILES or any(rel_posix.startswith(pfx) for pfx in SAFE_UPDATE_PREFIXES)
+            if not allowed:
+                continue
+
+            # 若在开发者源码母仓中测试，同步把 VERSION 写回 发布包源码/VERSION
+            target_path = (workspace_root / rel_posix).resolve()
+            if not target_path.is_relative_to(workspace_root.resolve()):
+                continue
+            target_path.parent.mkdir(parents=True, exist_ok=True)
+            data = zf.read(member.filename)
+            target_path.write_bytes(data)
+            if target_path.suffix.lower() in {".command", ".sh"} and os.name != "nt":
+                target_path.chmod(target_path.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+            updated_count += 1
+
+    if is_source_dev_workspace and (workspace_root / "VERSION").is_file():
+        (workspace_root / "发布包源码" / "VERSION").write_text(latest_ver + "\n", encoding="utf-8")
+
+    sync_script = workspace_root / "同步母本.py"
+    if sync_script.is_file():
+        subprocess.run(
+            [sys.executable, str(sync_script)],
+            cwd=str(workspace_root),
+            capture_output=True,
+            timeout=60,
+            check=False,
+        )
+
+    refreshed = check_github_update(clean_repo)
+    msg = f"已无损升级至 v{latest_ver}（共更新 {updated_count} 个引擎与前端文件，您的所有公司账套数据与激活授权 100% 完好保留）！请按 Ctrl+F5 刷新页面或重开桌面图标体验新版。"
+    refreshed["message"] = msg
+    settings = load_system_settings()
+    settings["last_update_check"] = refreshed
+    save_system_settings(settings)
+    return {
+        "updated_to": latest_ver,
+        "updated_files": updated_count,
+        "message": msg,
+        "update_check": refreshed,
+    }
 
 
 def _next_monthly_15th(today: date) -> date:
