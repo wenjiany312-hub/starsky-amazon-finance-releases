@@ -12,6 +12,8 @@
   <string>星空亚马逊财务系统</string>
   <key>CFBundlePackageType</key>
   <string>APPL</string>
+  <key>CFBundleIconFile</key>
+  <string>AppIcon.png</string>
   <key>LSMinimumSystemVersion</key>
   <string>10.15</string>
 </dict>

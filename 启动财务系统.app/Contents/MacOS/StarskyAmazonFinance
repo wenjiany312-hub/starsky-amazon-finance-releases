@@ -1,6 +1,26 @@
 #!/bin/bash
 set -u
 APP_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
+INSTALL_ROOT="$HOME/Applications/星空亚马逊财务系统"
+
+if [ "$APP_ROOT" != "$INSTALL_ROOT" ]; then
+  mkdir -p "$HOME/Applications"
+  /usr/bin/ditto "$APP_ROOT" "$INSTALL_ROOT"
+  xattr -dr com.apple.quarantine "$INSTALL_ROOT" >/dev/null 2>&1 || true
+  INSTALLED_APP="$INSTALL_ROOT/启动财务系统.app"
+  /usr/bin/osascript <<EOF
+tell application "Finder"
+  set desktopFolder to path to desktop folder
+  try
+    delete (every alias file of desktopFolder whose name is "星空亚马逊财务系统")
+  end try
+  make new alias file at desktopFolder to POSIX file "$INSTALLED_APP" with properties {name:"星空亚马逊财务系统"}
+end tell
+EOF
+  /usr/bin/open "$INSTALLED_APP"
+  exit 0
+fi
+
 COMMAND_FILE="$APP_ROOT/启动财务系统.command"
 
 if [ ! -f "$COMMAND_FILE" ]; then
