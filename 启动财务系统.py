@@ -130,9 +130,11 @@ def start_server_background(port: int) -> None:
             [_preferred_python(), "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", str(port)],
             cwd=str(SERVER_DIR),
             env=env,
+            stdin=subprocess.DEVNULL,
             stdout=stdout_log,
             stderr=subprocess.STDOUT,
             creationflags=creationflags,
+            start_new_session=(sys.platform != "win32"),
         )
         PID_FILE.write_text(str(proc.pid), encoding="utf-8")
         PORT_FILE.write_text(str(port), encoding="utf-8")
@@ -169,7 +171,10 @@ def _find_chromium_app_host() -> str | None:
 
 
 def open_desktop_app_window(url: str) -> None:
-    """优先使用系统 Edge/Chrome --app 模式打开原生桌面软件窗口，不可用则回退默认浏览器。"""
+    """Windows 优先使用 Edge/Chrome --app 打开无地址栏原生桌面窗口；macOS 走系统 open 确保窗口稳定唤起至前台。"""
+    if sys.platform == "darwin":
+        subprocess.run(["/usr/bin/open", url], check=False)
+        return
     host = _find_chromium_app_host()
     if host:
         try:

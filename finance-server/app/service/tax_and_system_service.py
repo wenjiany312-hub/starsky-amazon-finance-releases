@@ -438,6 +438,7 @@ SAFE_UPDATE_EXACT_FILES = {
     "启动财务系统.pyw",
     "启动财务系统.bat",
     "启动财务系统.command",
+    "卸载星空亚马逊财务系统.command",
     "安装桌面图标.py",
     "安装桌面图标.bat",
     "卸载桌面图标.bat",

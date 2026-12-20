@@ -3,7 +3,7 @@
 > 专为亚马逊一人公司与精品小团队打造的本地业财一体工作台：**拖入原始单据 → 确定性脚本算清每一分钱 → CFO 经营与现金流驾驶舱 → 一键交付外账 Excel**。  
 > **数据 100% 存储在您自己电脑本地**，不上传云端账务，内置多店铺防关联物理隔离锁。
 
-![版本](https://img.shields.io/badge/version-2.0.2-0ea5e9) ![平台](https://img.shields.io/badge/平台-Windows%20%7C%20macOS-10b981) ![授权](https://img.shields.io/badge/授权-内置免费演示%20%7C%20¥299双机永久买断-6366f1)
+![版本](https://img.shields.io/badge/version-2.0.11-0ea5e9) ![平台](https://img.shields.io/badge/平台-Windows%20%7C%20macOS-10b981) ![授权](https://img.shields.io/badge/授权-内置免费演示%20%7C%20¥299双机永久买断-6366f1)
 
 ---
 
@@ -12,9 +12,8 @@
 前往本仓库右侧 **[Releases 最新发行版](../../releases/latest)** 下载：
 
 - **Windows 用户（推荐）**：下载 `StarskyAmazonFinance-Setup.exe`，双击图形化向导安装，桌面自动生成 **「星空亚马逊财务系统」** 四角星图标，双击即开原生独立桌面窗口。
-- **macOS / 跨平台免安装用户**：下载最新版 `amazon-finance-toolkit.zip` 解压：
-  - **macOS**：优先双击 `启动财务系统.app`。首次被系统拦截时右键选择「打开」并确认一次，随后可直接双击使用。备用入口是 `启动财务系统.command`；
-  - **Windows 便携模式**：双击 `安装依赖.bat` 后运行 `启动财务系统.bat`。
+- **macOS 用户（推荐）**：下载 `StarskyAmazonFinance-Mac.zip` 解压后双击 **`星空亚马逊财务系统.app`**（首次被系统拦截时右键选择「打开」确认一次，自动在桌面生成真实独立应用并无黑框启动，彻底脱离解压目录）。
+- **跨平台便携包**：下载 `amazon-finance-toolkit.zip`（Windows 便携模式可运行 `安装依赖.bat` 后双击 `启动财务系统.bat`）。
 
 > 💡 **开箱即用演示账套**：安装完成后无需激活即可免费完整浏览内置「示例演示」公司的全部 13 大业务模块、ECharts 损益瀑布桥与 CFO 驾驶舱。
 

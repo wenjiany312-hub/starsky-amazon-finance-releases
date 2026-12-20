@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-APP_VERSION = "2.0.10"
+APP_VERSION = "2.0.11"
 WORKSPACE_ROOT = Path(os.getenv("FINANCE_WORKSPACE_ROOT", str(Path(__file__).resolve().parents[2]))).resolve()
 SERVER_ROOT = Path(__file__).resolve().parents[1]
 WEB_DIST_DIR = WORKSPACE_ROOT / "finance-web" / "dist"
