@@ -1,6 +1,21 @@
 #!/bin/bash
 set -u
-APP_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+APP_ROOT=""
+SEARCH_DIR="$SCRIPT_DIR"
+for _ in 1 2 3 4 5; do
+  if [ -f "$SEARCH_DIR/启动财务系统.command" ]; then
+    APP_ROOT="$SEARCH_DIR"
+    break
+  fi
+  SEARCH_DIR="$(dirname "$SEARCH_DIR")"
+done
+
+if [ -z "$APP_ROOT" ]; then
+  /usr/bin/osascript -e 'display dialog "启动文件不完整，请重新下载最新版安装包。" buttons {"好"} with title "星空亚马逊财务系统"'
+  exit 1
+fi
+
 INSTALL_ROOT="$HOME/Applications/星空亚马逊财务系统"
 
 if [ "$APP_ROOT" != "$INSTALL_ROOT" ]; then
@@ -22,11 +37,6 @@ EOF
 fi
 
 COMMAND_FILE="$APP_ROOT/启动财务系统.command"
-
-if [ ! -f "$COMMAND_FILE" ]; then
-  /usr/bin/osascript -e 'display dialog "启动文件不完整，请重新下载最新版安装包。" buttons {"好"} with title "星空亚马逊财务系统"'
-  exit 1
-fi
 
 chmod +x "$COMMAND_FILE" 2>/dev/null || true
 /usr/bin/osascript <<EOF
