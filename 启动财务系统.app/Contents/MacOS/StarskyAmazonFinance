@@ -1,0 +1,17 @@
+#!/bin/bash
+set -u
+APP_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
+COMMAND_FILE="$APP_ROOT/启动财务系统.command"
+
+if [ ! -f "$COMMAND_FILE" ]; then
+  /usr/bin/osascript -e 'display dialog "启动文件不完整，请重新下载最新版安装包。" buttons {"好"} with title "星空亚马逊财务系统"'
+  exit 1
+fi
+
+chmod +x "$COMMAND_FILE" 2>/dev/null || true
+/usr/bin/osascript <<EOF
+tell application "Terminal"
+  activate
+  do script "cd " & quoted form of "$APP_ROOT" & " && ./启动财务系统.command"
+end tell
+EOF

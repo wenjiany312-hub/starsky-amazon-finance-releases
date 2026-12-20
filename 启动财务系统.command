@@ -1,7 +1,9 @@
 #!/bin/bash
-# 星空亚马逊财务系统 Pro v2.0 · macOS 一键环境自检与启动器
+# 星空亚马逊财务系统 Pro · macOS 一键环境自检与启动器
+set -u
 export PATH="/opt/homebrew/bin:/Library/Frameworks/Python.framework/Versions/Current/bin:/usr/local/bin:$PATH"
-cd "$(dirname "$0")" || exit 1
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)" || exit 1
+cd "$SCRIPT_DIR" || exit 1
 
 # 自动清除浏览器下载附加的隔离属性，避免子脚本被误拦
 xattr -dr com.apple.quarantine . >/dev/null 2>&1 || true
@@ -12,7 +14,7 @@ echo "========================================================"
 
 PY_BIN=""
 for candidate in python3 /opt/homebrew/bin/python3 /Library/Frameworks/Python.framework/Versions/Current/bin/python3 /usr/local/bin/python3; do
-  if command -v "$candidate" >/dev/null 2>&1; then
+  if [ -x "$candidate" ] || command -v "$candidate" >/dev/null 2>&1; then
     if "$candidate" -c "import sys; raise SystemExit(0 if sys.version_info >= (3, 10) else 1)" >/dev/null 2>&1; then
       PY_BIN="$candidate"
       break
