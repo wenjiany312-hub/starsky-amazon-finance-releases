@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "generated_at": "2026-12-20 21:15",
+  "generated_at": "2026-12-20 21:21",
   "companies": [
     {
       "dir": "01-店铺财务汇总-示例演示",
@@ -20,7 +20,7 @@
           "period": "2026Q2",
           "status": "已结算",
           "period_label": "2026年Q2",
-          "generated_at": "2026-12-20 21:15",
+          "generated_at": "2026-12-20 21:20",
           "source_file": "01-店铺财务汇总-示例演示\\生成报表\\2026Q2\\2026年Q2网店收入数据_终版.source.json",
           "show_vat": false,
           "cost_summary_groups": [
